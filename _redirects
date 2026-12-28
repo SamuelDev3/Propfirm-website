@@ -1,0 +1,23 @@
+# Redirect legacy login/registration URLs to direct packages (no sign-up/login friction)
+/user/login       /packages  301
+/user/login/      /packages  301
+/user/register    /packages  301
+/user/register/   /packages  301
+/login            /packages  301
+/register         /packages  301
+/signup           /packages  301
+/sign-up          /packages  301
+
+# Normalize legacy /blog index to /blogs
+/blog             /blogs     301
+/blog/            /blogs     301
+
+# Clean legacy .html extensions to canonical directory URLs
+/index.html       /          301
+/about.html       /about     301
+/faq.html         /faq       301
+/review.html      /review    301
+/packages.html    /packages  301
+/blogs.html       /blogs     301
+/contact.html     /contact   301
+/policy.html      /policy    301

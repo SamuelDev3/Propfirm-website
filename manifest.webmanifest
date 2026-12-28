@@ -1,0 +1,16 @@
+{
+  "name": "Prop Firm Passing Service",
+  "short_name": "PropFirmPass",
+  "description": "Professional prop firm challenge passing service for FTMO, FundedNext, The5ers, FundingPips, and leading proprietary trading firms.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F7F4",
+  "theme_color": "#0F352B",
+  "icons": [
+    {
+      "src": "/assets/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
