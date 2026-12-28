@@ -112,12 +112,12 @@
     "date": "2026-11-17",
     "updated": "2026-12-28",
     "category": "Funded Accounts",
-    "description": "Learn how funded trading accounts actually work—simulated vs. live A-book desks, payout cycles, KYC verification, and hidden rules to spot before buying.",
-    "keywords": "funded trading accounts explained, simulated vs live A-book prop firms, prop firm payout schedules, funded account KYC requirements, hidden prop firm rules",
+    "description": "Everything you need to know about funded trading accounts: 6-step process, $5K–$1M risk sizing table, 80% split math, payout rules, and personal vs funded.",
+    "keywords": "funded trading accounts, how funded trading works, funded account vs personal account, prop firm profit split, funded account payout rules",
     "image": "/assets/images/policy-guide-cover.jpg",
-    "imageAlt": "Educational overview of simulated funded trading accounts versus live institutional A-book execution desks",
-    "readTime": "7 min read",
-    "wordCount": 866
+    "imageAlt": "Executive London dark wood boardroom representing institutional funded trading account governance",
+    "readTime": "10 min read",
+    "wordCount": 1047
   },
   {
     "title": "How to Choose the Best Prop Firm for Your Trading Goals",
@@ -127,12 +127,12 @@
     "date": "2026-11-17",
     "updated": "2026-12-28",
     "category": "Firm Comparisons",
-    "description": "Compare FTMO, FundedNext, The5ers, and FundingPips across spreads, commissions, news rules, weekend holding, and payout track record to pick your ideal firm.",
-    "keywords": "best prop firm comparison 2026, FTMO vs FundedNext vs The5ers vs FundingPips, prop firm spreads commissions, news trading weekend holding rules",
+    "description": "Choose the best prop firm for your trading goals: compare 1-step vs 2-step models, MT4/MT5/cTrader/Tradovate, spreads, payout rules, and a 10-point chart.",
+    "keywords": "how to choose the best prop firm, compare prop firms 2026, FTMO FundedNext The5ers Topstep Apex, prop firm payout policy, prop firm platforms",
     "image": "/assets/images/blog-prop-firms.jpg",
-    "imageAlt": "Side-by-side prop firm comparison matrix evaluating FTMO, FundedNext, The5ers, and FundingPips",
-    "readTime": "7 min read",
-    "wordCount": 829
+    "imageAlt": "Golden twilight City of London skyscrapers symbolizing global proprietary trading firm comparison",
+    "readTime": "10 min read",
+    "wordCount": 955
   },
   {
     "title": "How to Pass a Prop Firm Challenge: A Complete Guide to Trading Rules, Risk Management and Funded Accounts",
@@ -172,12 +172,12 @@
     "date": "2026-11-17",
     "updated": "2026-12-28",
     "category": "Challenge Strategy",
-    "description": "Match your trading strategy archetype—intraday structure, London breakout, or swing pullbacks—to prop firm drawdown rules for higher pass consistency.",
-    "keywords": "prop firm trading strategies, intraday market structure, London breakout prop firm, swing pullback challenge strategy, drawdown strategy alignment",
+    "description": "Master prop firm challenge strategies with controlled 0.25%–1% risk math, daily drawdown rules, a complete trading routine, and compliant expert support.",
+    "keywords": "how to pass a prop firm challenge, prop firm trading strategies, prop firm risk management, daily drawdown rules, expert prop firm support",
     "image": "/assets/images/blog-ea-execution.jpg",
-    "imageAlt": "Strategy alignment matrix comparing intraday structure, London breakout, and swing pullback models against drawdown limits",
-    "readTime": "7 min read",
-    "wordCount": 834
+    "imageAlt": "Quantitative dark London trading desk displaying multi-timeframe candlestick charts and risk indicators",
+    "readTime": "9 min read",
+    "wordCount": 1096
   },
   {
     "title": "Professional Prop Firm Passing Service in 2026: From Trading Challenges to Funded Accounts",

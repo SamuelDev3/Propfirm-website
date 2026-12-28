@@ -19,9 +19,9 @@
 | 7 | https://mypropfirmpassingservice.com/blog/november-trading-review-preparing-for-your-next-prop-firm-challenge-before-december | `november-trading-review-preparing-for-your-next-prop-firm-challenge-before-december` | Done |
 | 8 | https://mypropfirmpassingservice.com/blog/how-to-pass-a-prop-firm-challenge-a-practical-guide-to-risk-management-and-trading-discipline | `how-to-pass-a-prop-firm-challenge-a-practical-guide-to-risk-management-and-trading-discipline` | Done |
 | 9 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-a-complete-guide-to-prop-firm-challenges-and-funded-accounts | `prop-firm-passing-service-a-complete-guide-to-prop-firm-challenges-and-funded-accounts` | Done |
-| 10 | https://mypropfirmpassingservice.com/blog/how-to-pass-a-prop-firm-challenge-strategies-risk-management-and-expert-support | `how-to-pass-a-prop-firm-challenge-strategies-risk-management-and-expert-support` | Pending |
-| 11 | https://mypropfirmpassingservice.com/blog/funded-trading-accounts-everything-you-need-to-know-before-getting-started | `funded-trading-accounts-everything-you-need-to-know-before-getting-started` | Pending |
-| 12 | https://mypropfirmpassingservice.com/blog/how-to-choose-the-best-prop-firm-for-your-trading-goals | `how-to-choose-the-best-prop-firm-for-your-trading-goals` | Pending |
+| 10 | https://mypropfirmpassingservice.com/blog/how-to-pass-a-prop-firm-challenge-strategies-risk-management-and-expert-support | `how-to-pass-a-prop-firm-challenge-strategies-risk-management-and-expert-support` | Done |
+| 11 | https://mypropfirmpassingservice.com/blog/funded-trading-accounts-everything-you-need-to-know-before-getting-started | `funded-trading-accounts-everything-you-need-to-know-before-getting-started` | Done |
+| 12 | https://mypropfirmpassingservice.com/blog/how-to-choose-the-best-prop-firm-for-your-trading-goals | `how-to-choose-the-best-prop-firm-for-your-trading-goals` | Done |
 | 13 | https://mypropfirmpassingservice.com/blog/prop-firm-risk-management-how-to-protect-your-funded-trading-account | `prop-firm-risk-management-how-to-protect-your-funded-trading-account` | Pending |
 | 14 | https://mypropfirmpassingservice.com/blog/how-to-pass-a-prop-firm-challenge-a-complete-guide-to-trading-rules-risk-management-and-funded-accounts | `how-to-pass-a-prop-firm-challenge-a-complete-guide-to-trading-rules-risk-management-and-funded-accounts` | Pending |
 | 15 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-a-complete-guide-to-prop-firm-challenges-risk-management-and-funded-accounts | `prop-firm-passing-service-a-complete-guide-to-prop-firm-challenges-risk-management-and-funded-accounts` | Pending |
@@ -45,4 +45,4 @@
 | 33 | https://mypropfirmpassingservice.com/blog/blogsprop-firm-challenge-passing-service-guide | `blogsprop-firm-challenge-passing-service-guide` | Pending |
 | 34 | https://mypropfirmpassingservice.com/blog/ftmo-vs-other-prop-firms-2026-comparison | `ftmo-vs-other-prop-firms-2026-comparison` | Pending |
 
-**Progress:** `9 / 34` Done (`Batch 3` complete) · `25` Pending
+**Progress:** `12 / 34` Done (`Batch 4` complete) · `22` Pending
