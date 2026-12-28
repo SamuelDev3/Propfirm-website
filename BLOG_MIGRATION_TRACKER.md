@@ -40,9 +40,9 @@
 | 28 | https://mypropfirmpassingservice.com/blog/prop-firm-account-management | `prop-firm-account-management` | Done |
 | 29 | https://mypropfirmpassingservice.com/blog/how-to-pass-a-prop-firm-challenge | `how-to-pass-a-prop-firm-challenge` | Done |
 | 30 | https://mypropfirmpassingservice.com/blog/best-prop-firms-beginners-2026 | `best-prop-firms-beginners-2026` | Done |
-| 31 | https://mypropfirmpassingservice.com/blog/blogsprop-firm-daily-drawdown-rules | `blogsprop-firm-daily-drawdown-rules` | Pending |
-| 32 | https://mypropfirmpassingservice.com/blog/prop-firm-trading-rules-explained | `prop-firm-trading-rules-explained` | Pending |
-| 33 | https://mypropfirmpassingservice.com/blog/blogsprop-firm-challenge-passing-service-guide | `blogsprop-firm-challenge-passing-service-guide` | Pending |
+| 31 | https://mypropfirmpassingservice.com/blog/blogsprop-firm-daily-drawdown-rules | `blogsprop-firm-daily-drawdown-rules` | Done |
+| 32 | https://mypropfirmpassingservice.com/blog/prop-firm-trading-rules-explained | `prop-firm-trading-rules-explained` | Done |
+| 33 | https://mypropfirmpassingservice.com/blog/blogsprop-firm-challenge-passing-service-guide | `blogsprop-firm-challenge-passing-service-guide` | Done |
 | 34 | https://mypropfirmpassingservice.com/blog/ftmo-vs-other-prop-firms-2026-comparison | `ftmo-vs-other-prop-firms-2026-comparison` | Pending |
 
-**Progress:** `30 / 34` Done (`Batch 10` complete) · `4` Pending
+**Progress:** `33 / 34` Done (`Batch 11` complete) · `1` Pending
