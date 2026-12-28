@@ -31,9 +31,9 @@
 | 19 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-services-in-2026-what-traders-need-to-know-before-paying | `prop-firm-passing-services-in-2026-what-traders-need-to-know-before-paying` | Done |
 | 20 | https://mypropfirmpassingservice.com/blog/prop-firm-ea-the-ultimate-guide-to-passing-prop-firm-challenges-with-an-expert-advisor | `prop-firm-ea-the-ultimate-guide-to-passing-prop-firm-challenges-with-an-expert-advisor` | Done |
 | 21 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-a-complete-guide-for-traders-in-2026 | `prop-firm-passing-service-a-complete-guide-for-traders-in-2026` | Done |
-| 22 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-complete-guide-to-passing-funded-trading-challenges-in-2026 | `prop-firm-passing-service-complete-guide-to-passing-funded-trading-challenges-in-2026` | Pending |
-| 23 | https://mypropfirmpassingservice.com/blog/can-a-prop-firm-passing-service-increase-your-chances-of-getting-funded | `can-a-prop-firm-passing-service-increase-your-chances-of-getting-funded` | Pending |
-| 24 | https://mypropfirmpassingservice.com/blog/how-does-a-prop-firm-passing-service-work-a-complete-step-by-step-guide | `how-does-a-prop-firm-passing-service-work-a-complete-step-by-step-guide` | Pending |
+| 22 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-complete-guide-to-passing-funded-trading-challenges-in-2026 | `prop-firm-passing-service-complete-guide-to-passing-funded-trading-challenges-in-2026` | Done |
+| 23 | https://mypropfirmpassingservice.com/blog/can-a-prop-firm-passing-service-increase-your-chances-of-getting-funded | `can-a-prop-firm-passing-service-increase-your-chances-of-getting-funded` | Done |
+| 24 | https://mypropfirmpassingservice.com/blog/how-does-a-prop-firm-passing-service-work-a-complete-step-by-step-guide | `how-does-a-prop-firm-passing-service-work-a-complete-step-by-step-guide` | Done |
 | 25 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-the-complete-guide-to-passing-prop-firm-challenges-in-2026 | `prop-firm-passing-service-the-complete-guide-to-passing-prop-firm-challenges-in-2026` | Pending |
 | 26 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-the-complete-guide-to-prop-firm-challenge-passing | `prop-firm-passing-service-the-complete-guide-to-prop-firm-challenge-passing` | Pending |
 | 27 | https://mypropfirmpassingservice.com/blog/how-long-does-it-take-to-pass-a-prop-firm-challenge | `how-long-does-it-take-to-pass-a-prop-firm-challenge` | Pending |
@@ -45,4 +45,4 @@
 | 33 | https://mypropfirmpassingservice.com/blog/blogsprop-firm-challenge-passing-service-guide | `blogsprop-firm-challenge-passing-service-guide` | Pending |
 | 34 | https://mypropfirmpassingservice.com/blog/ftmo-vs-other-prop-firms-2026-comparison | `ftmo-vs-other-prop-firms-2026-comparison` | Pending |
 
-**Progress:** `21 / 34` Done (`Batch 7` complete) · `13` Pending
+**Progress:** `24 / 34` Done (`Batch 8` complete) · `10` Pending
