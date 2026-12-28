@@ -13,9 +13,9 @@
 | 1 | https://mypropfirmpassingservice.com/blog/best-prop-firm-passing-service-in-2026-how-to-choose-the-right-trading-assistance-provider | `best-prop-firm-passing-service-in-2026-how-to-choose-the-right-trading-assistance-provider` | Done |
 | 2 | https://mypropfirmpassingservice.com/blog/how-to-pass-a-forex-prop-firm-challenge-in-2026-strategies-risk-management-and-expert-guidance | `how-to-pass-a-forex-prop-firm-challenge-in-2026-strategies-risk-management-and-expert-guidance` | Done |
 | 3 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-in-2026-a-complete-guide-to-passing-your-funded-trading-challenge | `prop-firm-passing-service-in-2026-a-complete-guide-to-passing-your-funded-trading-challenge` | Done |
-| 4 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-guide-december-2026 | `prop-firm-passing-service-guide-december-2026` | Pending |
-| 5 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-december-2026 | `prop-firm-passing-service-december-2026` | Pending |
-| 6 | https://mypropfirmpassingservice.com/blog/end-of-november-trading-strategy-how-to-approach-your-next-prop-firm-challenge-with-confidence | `end-of-november-trading-strategy-how-to-approach-your-next-prop-firm-challenge-with-confidence` | Pending |
+| 4 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-guide-december-2026 | `prop-firm-passing-service-guide-december-2026` | Done |
+| 5 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-december-2026 | `prop-firm-passing-service-december-2026` | Done |
+| 6 | https://mypropfirmpassingservice.com/blog/end-of-november-trading-strategy-how-to-approach-your-next-prop-firm-challenge-with-confidence | `end-of-november-trading-strategy-how-to-approach-your-next-prop-firm-challenge-with-confidence` | Done |
 | 7 | https://mypropfirmpassingservice.com/blog/november-trading-review-preparing-for-your-next-prop-firm-challenge-before-december | `november-trading-review-preparing-for-your-next-prop-firm-challenge-before-december` | Pending |
 | 8 | https://mypropfirmpassingservice.com/blog/how-to-pass-a-prop-firm-challenge-a-practical-guide-to-risk-management-and-trading-discipline | `how-to-pass-a-prop-firm-challenge-a-practical-guide-to-risk-management-and-trading-discipline` | Pending |
 | 9 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-a-complete-guide-to-prop-firm-challenges-and-funded-accounts | `prop-firm-passing-service-a-complete-guide-to-prop-firm-challenges-and-funded-accounts` | Pending |
@@ -45,4 +45,4 @@
 | 33 | https://mypropfirmpassingservice.com/blog/blogsprop-firm-challenge-passing-service-guide | `blogsprop-firm-challenge-passing-service-guide` | Pending |
 | 34 | https://mypropfirmpassingservice.com/blog/ftmo-vs-other-prop-firms-2026-comparison | `ftmo-vs-other-prop-firms-2026-comparison` | Pending |
 
-**Progress:** `3 / 34` Done (`Batch 1` complete) · `31` Pending
+**Progress:** `6 / 34` Done (`Batch 2` complete) · `28` Pending
