@@ -37,12 +37,12 @@
 | 25 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-the-complete-guide-to-passing-prop-firm-challenges-in-2026 | `prop-firm-passing-service-the-complete-guide-to-passing-prop-firm-challenges-in-2026` | Done |
 | 26 | https://mypropfirmpassingservice.com/blog/prop-firm-passing-service-the-complete-guide-to-prop-firm-challenge-passing | `prop-firm-passing-service-the-complete-guide-to-prop-firm-challenge-passing` | Done |
 | 27 | https://mypropfirmpassingservice.com/blog/how-long-does-it-take-to-pass-a-prop-firm-challenge | `how-long-does-it-take-to-pass-a-prop-firm-challenge` | Done |
-| 28 | https://mypropfirmpassingservice.com/blog/prop-firm-account-management | `prop-firm-account-management` | Pending |
-| 29 | https://mypropfirmpassingservice.com/blog/how-to-pass-a-prop-firm-challenge | `how-to-pass-a-prop-firm-challenge` | Pending |
-| 30 | https://mypropfirmpassingservice.com/blog/best-prop-firms-beginners-2026 | `best-prop-firms-beginners-2026` | Pending |
+| 28 | https://mypropfirmpassingservice.com/blog/prop-firm-account-management | `prop-firm-account-management` | Done |
+| 29 | https://mypropfirmpassingservice.com/blog/how-to-pass-a-prop-firm-challenge | `how-to-pass-a-prop-firm-challenge` | Done |
+| 30 | https://mypropfirmpassingservice.com/blog/best-prop-firms-beginners-2026 | `best-prop-firms-beginners-2026` | Done |
 | 31 | https://mypropfirmpassingservice.com/blog/blogsprop-firm-daily-drawdown-rules | `blogsprop-firm-daily-drawdown-rules` | Pending |
 | 32 | https://mypropfirmpassingservice.com/blog/prop-firm-trading-rules-explained | `prop-firm-trading-rules-explained` | Pending |
 | 33 | https://mypropfirmpassingservice.com/blog/blogsprop-firm-challenge-passing-service-guide | `blogsprop-firm-challenge-passing-service-guide` | Pending |
 | 34 | https://mypropfirmpassingservice.com/blog/ftmo-vs-other-prop-firms-2026-comparison | `ftmo-vs-other-prop-firms-2026-comparison` | Pending |
 
-**Progress:** `27 / 34` Done (`Batch 9` complete) · `7` Pending
+**Progress:** `30 / 34` Done (`Batch 10` complete) · `4` Pending
