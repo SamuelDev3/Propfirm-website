@@ -439,7 +439,7 @@ function renderLayout({
   <meta name="description" content="${escHtml(description)}">
   <meta name="keywords" content="${escHtml(keywords || 'prop firm passing service, FTMO challenge passing, FundedNext, The5ers, FundingPips, funded trading account')}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#0F352B">
+  <meta name="theme-color" content="#08090B">
   <link rel="canonical" href="${escHtml(canonicalUrl)}">
   <link rel="alternate" type="application/rss+xml" title="Prop Firm Passing Service — Trading Insights RSS" href="${SITE.origin}/rss.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -480,8 +480,8 @@ function renderLayout({
       <a class="brand-logo" href="/" aria-label="Prop Firm Passing Service Home">
         <span class="brand-mark" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-            <path d="M12 48V16h13c7 0 11.5 4 11.5 10s-4.5 10-11.5 10h-6v12h-7zm7-15h5.8c3.2 0 5.2-1.6 5.2-4.1s-2-4-5.2-4H19v8.1z" fill="#F8F7F4"/>
-            <path d="M36 46l8-11 5.5 4.5L56 21" stroke="#CFA658" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 48V16h13c7 0 11.5 4 11.5 10s-4.5 10-11.5 10h-6v12h-7zm7-15h5.8c3.2 0 5.2-1.6 5.2-4.1s-2-4-5.2-4H19v8.1z" fill="#F7F6F2"/>
+            <path d="M36 46l8-11 5.5 4.5L56 21" stroke="#D4AF37" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         <span class="brand-text">
@@ -525,15 +525,15 @@ function renderLayout({
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand-logo" href="/" aria-label="Prop Firm Passing Service">
-            <span class="brand-mark" style="border:1px solid rgba(207,166,88,0.45);" aria-hidden="true">
+            <span class="brand-mark" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-                <path d="M12 48V16h13c7 0 11.5 4 11.5 10s-4.5 10-11.5 10h-6v12h-7zm7-15h5.8c3.2 0 5.2-1.6 5.2-4.1s-2-4-5.2-4H19v8.1z" fill="#F8F7F4"/>
-                <path d="M36 46l8-11 5.5 4.5L56 21" stroke="#CFA658" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 48V16h13c7 0 11.5 4 11.5 10s-4.5 10-11.5 10h-6v12h-7zm7-15h5.8c3.2 0 5.2-1.6 5.2-4.1s-2-4-5.2-4H19v8.1z" fill="#F7F6F2"/>
+                <path d="M36 46l8-11 5.5 4.5L56 21" stroke="#D4AF37" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
             <span class="brand-text">
-              <span class="brand-name" style="color:#FFFFFF;">Prop Firm Passing Service</span>
-              <span class="brand-sub" style="color:#CFA658;">mypropfirmpassingservice.com</span>
+              <span class="brand-name" style="color:#F7F6F2;">Prop Firm Passing Service</span>
+              <span class="brand-sub" style="color:#E5C65C;">mypropfirmpassingservice.com</span>
             </span>
           </a>
           <p>Disciplined 1-phase and 2-phase proprietary trading challenge support for FTMO, FundedNext, The5ers, FundingPips, and leading firms. Direct specialist consultation with zero account sign-up required.</p>
@@ -1781,8 +1781,8 @@ ${renderCtaBand()}`;
         <span class="eyebrow" style="margin-bottom:0.45rem;">Essential Policy &amp; Strategy Handbooks</span>
         <p style="margin-bottom:0.65rem;">Continue your preparation with our two flagship institutional guides:</p>
         <ul style="margin-left:1.2rem;display:flex;flex-direction:column;gap:0.45rem;">
-          <li><a href="${SITE.policyGuide1Path}" style="font-weight:700;text-decoration:underline;color:var(--emerald-900);">${escHtml(SITE.policyGuide1Title)}</a></li>
-          <li><a href="${SITE.policyGuide2Path}" style="font-weight:700;text-decoration:underline;color:var(--emerald-900);">${escHtml(SITE.policyGuide2Title)}</a></li>
+          <li><a href="${SITE.policyGuide1Path}" style="font-weight:700;text-decoration:underline;color:var(--gold-400);">${escHtml(SITE.policyGuide1Title)}</a></li>
+          <li><a href="${SITE.policyGuide2Path}" style="font-weight:700;text-decoration:underline;color:var(--gold-400);">${escHtml(SITE.policyGuide2Title)}</a></li>
         </ul>
       </div>
 
