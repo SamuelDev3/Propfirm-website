@@ -439,7 +439,7 @@ function renderLayout({
   <meta name="description" content="${escHtml(description)}">
   <meta name="keywords" content="${escHtml(keywords || 'prop firm passing service, FTMO challenge passing, FundedNext, The5ers, FundingPips, funded trading account')}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#08090B">
+  <meta name="theme-color" content="#060709">
   <link rel="canonical" href="${escHtml(canonicalUrl)}">
   <link rel="alternate" type="application/rss+xml" title="Prop Firm Passing Service — Trading Insights RSS" href="${SITE.origin}/rss.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -463,10 +463,10 @@ function renderLayout({
   <meta name="twitter:description" content="${escHtml(description)}">
   <meta name="twitter:image" content="${escHtml(absOgImage)}">
 
-  <!-- Editorial Typography -->
+  <!-- Institutional Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/css/styles.css">
   <script type="application/ld+json">${jsonLd}</script>
@@ -477,16 +477,20 @@ function renderLayout({
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-logo" href="/" aria-label="Prop Firm Passing Service Home">
+      <a class="brand-logo" href="/" aria-label="PropFirmPass — Prop Firm Passing Service Home">
         <span class="brand-mark" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-            <path d="M12 48V16h13c7 0 11.5 4 11.5 10s-4.5 10-11.5 10h-6v12h-7zm7-15h5.8c3.2 0 5.2-1.6 5.2-4.1s-2-4-5.2-4H19v8.1z" fill="#F7F6F2"/>
-            <path d="M36 46l8-11 5.5 4.5L56 21" stroke="#D4AF37" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="13" y="38" width="6" height="14" rx="1.8" fill="#E0B93E"/>
+            <rect x="23" y="31" width="6" height="21" rx="1.8" fill="#E0B93E"/>
+            <rect x="33" y="25" width="6" height="27" rx="1.8" fill="#E0B93E"/>
+            <rect x="43" y="18" width="6" height="34" rx="1.8" fill="#E0B93E"/>
+            <path d="M13 31L27 22L35 25.5L49 12" stroke="#F5DC86" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40.5 12H49V20.5" stroke="#F5DC86" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-name">Prop Firm Passing</span>
-          <span class="brand-sub">London Advisory Desk</span>
+          <span class="brand-name">PropFirmPass</span>
+          <span class="brand-sub">PROP FIRM PASSING</span>
         </span>
       </a>
 
@@ -495,10 +499,10 @@ function renderLayout({
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn--outline btn--sm" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn--primary btn--sm" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Start on Telegram</a>
+        <a class="btn btn--outline btn--sm btn--telegram-hdr" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="btn btn--primary btn--sm btn--whatsapp-hdr" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
         <button class="mobile-toggle" id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -511,8 +515,8 @@ function renderLayout({
   <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
     <nav>${navLinksHtml}</nav>
     <div class="mobile-drawer-ctas">
-      <a class="btn btn--primary btn--block" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Text Us on Telegram</a>
-      <a class="btn btn--outline btn--block" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>
+      <a class="btn btn--primary btn--block" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">Text us on WhatsApp</a>
+      <a class="btn btn--outline btn--block" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Text us on Telegram</a>
     </div>
   </div>
 
@@ -524,19 +528,28 @@ function renderLayout({
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand-logo" href="/" aria-label="Prop Firm Passing Service">
+          <a class="brand-logo" href="/" aria-label="PropFirmPass — MyPropFirmPassingService.com">
             <span class="brand-mark" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-                <path d="M12 48V16h13c7 0 11.5 4 11.5 10s-4.5 10-11.5 10h-6v12h-7zm7-15h5.8c3.2 0 5.2-1.6 5.2-4.1s-2-4-5.2-4H19v8.1z" fill="#F7F6F2"/>
-                <path d="M36 46l8-11 5.5 4.5L56 21" stroke="#D4AF37" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="13" y="38" width="6" height="14" rx="1.8" fill="#E0B93E"/>
+                <rect x="23" y="31" width="6" height="21" rx="1.8" fill="#E0B93E"/>
+                <rect x="33" y="25" width="6" height="27" rx="1.8" fill="#E0B93E"/>
+                <rect x="43" y="18" width="6" height="34" rx="1.8" fill="#E0B93E"/>
+                <path d="M13 31L27 22L35 25.5L49 12" stroke="#F5DC86" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M40.5 12H49V20.5" stroke="#F5DC86" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
             <span class="brand-text">
-              <span class="brand-name" style="color:#F7F6F2;">Prop Firm Passing Service</span>
-              <span class="brand-sub" style="color:#E5C65C;">mypropfirmpassingservice.com</span>
+              <span class="brand-name">PropFirmPass</span>
+              <span class="brand-sub">LONDON, UK</span>
             </span>
           </a>
-          <p>Disciplined 1-phase and 2-phase proprietary trading challenge support for FTMO, FundedNext, The5ers, FundingPips, and leading firms. Direct specialist consultation with zero account sign-up required.</p>
+          <div class="footer-direct-row">
+            <a href="mailto:${SITE.email}">${escHtml(SITE.email)}</a>
+            <a href="${SITE.phoneHref}">${escHtml(SITE.phoneDisplay)}</a>
+            <a href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">@mypropfirmpassingservice</a>
+          </div>
+          <p>Disciplined 1-phase and 2-phase proprietary trading challenge support for FTMO, FundedNext, The5ers, FundingPips, and leading firms. Zero public login or sign-up required.</p>
         </div>
 
         <div class="footer-col">
@@ -566,17 +579,16 @@ function renderLayout({
         <div class="footer-col">
           <h3>Direct Desk Contact</h3>
           <ul class="footer-links">
-            <li><a href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Telegram: @mypropfirmpassingservice</a></li>
             <li><a href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp: ${escHtml(SITE.phoneDisplay)}</a></li>
+            <li><a href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Telegram: @mypropfirmpassingservice</a></li>
             <li><a href="mailto:${SITE.email}">${escHtml(SITE.email)}</a></li>
-            <li><a href="${SITE.phoneHref}">${escHtml(SITE.phoneDisplay)}</a></li>
             <li><span>${escHtml(SITE.location)}</span></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-disclaimer">
-        ${escHtml(SITE.disclaimer)}
+        <strong>Risk Disclaimer:</strong> ${escHtml(SITE.disclaimer.replace(/^Risk Disclaimer:\s*/i, ''))} <strong>Zero public login or sign-up required.</strong>
       </div>
 
       <div class="footer-bottom">
@@ -700,7 +712,7 @@ function renderPolicyGuidesSection(headingLevel = 'h2') {
       <span class="eyebrow">Pillar Guide 0${idx + 1} · ${escHtml(g.readTime)}</span>
       <${Tag === 'h2' ? 'h3' : 'h2'}><a href="${g.path}">${escHtml(g.title)}</a></${Tag === 'h2' ? 'h3' : 'h2'}>
       <p>${escHtml(g.summary)}</p>
-      <a class="text-link" href="${g.path}">Read Full Pillar Guide &rarr;</a>
+      <a class="text-link" href="${g.path}">Read full guide &rarr;</a>
     </div>
   </article>`
   ).join('\n')}
@@ -730,13 +742,13 @@ function renderCtaBand() {
   <div class="container">
     <div class="cta-band">
       <div>
-        <span class="eyebrow">Direct London Support · No Login or Registration</span>
+        <span class="eyebrow">Direct London Support · Zero Sign-Up Required</span>
         <h2>Ready to Approach Your Next Prop Firm Challenge With Discipline?</h2>
-        <p>Share your chosen proprietary firm (FTMO, FundedNext, The5ers, FundingPips) and account size directly with our specialists. Transparent pricing, strict risk budgeting, and immediate responses.</p>
+        <p>Share your chosen proprietary firm (FTMO, FundedNext, The5ers, FundingPips) and account size directly with our specialists. Transparent pricing, strict drawdown control, and immediate human replies.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn--brass btn--lg" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Text Us on Telegram</a>
-        <a class="btn btn--ghost-light btn--lg" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>
+        <a class="btn btn--primary btn--lg" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">Text us on WhatsApp</a>
+        <a class="btn btn--outline btn--lg" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Text us on Telegram</a>
       </div>
     </div>
   </div>
@@ -759,7 +771,7 @@ function renderBlogCard(post, headingTag = 'h3') {
     </div>
     <${headingTag}><a href="${post.url}">${escHtml(post.title)}</a></${headingTag}>
     <p class="blog-excerpt">${escHtml(post.description)}</p>
-    <a class="text-link" href="${post.url}">Read Full Article &rarr;</a>
+    <a class="text-link" href="${post.url}">Read full article &rarr;</a>
   </div>
 </article>`;
 }
@@ -794,28 +806,30 @@ function buildHomePage(posts) {
 
   const bodyHtml = `
 <section class="hero">
+  <div class="hero-backdrop" aria-hidden="true">
+    <img src="/assets/images/hero-trading-desk.webp" alt="" width="1344" height="756" loading="eager" decoding="async">
+  </div>
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow">London Proprietary Trading Advisory · 1-Phase &amp; 2-Phase</span>
-      <h1 class="hero-title">Professional Prop Firm Passing Service – Get Funded With Confidence</h1>
-      <p class="hero-lead">Disciplined proprietary trading challenge support for FTMO, FundedNext, The5ers, FundingPips, and leading firms. Built around strict daily drawdown control, transparent risk management, and direct specialist contact—with zero sign-up or login barriers.</p>
+      <span class="hero-eyebrow">FTMO &nbsp;&middot;&nbsp; FUNDEDNEXT &nbsp;&middot;&nbsp; THE5ERS &nbsp;&middot;&nbsp; FUNDINGPIPS</span>
+      <h1 class="hero-title">Professional Prop Firm Passing Service</h1>
+      <p class="hero-lead">Disciplined 1-phase and 2-phase challenge support backed by strict drawdown control, structured execution, and direct human communication. Zero login or sign-up required.</p>
       <div class="hero-ctas">
-        <a class="btn btn--primary btn--lg" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Text Us on Telegram</a>
-        <a class="btn btn--brass btn--lg" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>
-        <a class="btn btn--outline btn--lg" href="/packages">View All 6 Packages</a>
+        <a class="btn btn--primary btn--lg" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">Text us on WhatsApp</a>
+        <a class="btn btn--outline btn--lg" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Text us on Telegram</a>
       </div>
       <div class="hero-meta-strip">
         <span class="hero-meta-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-          Zero Account Sign-Up Required
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+          Zero Login or Sign-Up
         </span>
         <span class="hero-meta-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
           $2K to $1M Allocations
         </span>
         <span class="hero-meta-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-          Strict Drawdown Discipline
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+          Strict Drawdown Control
         </span>
       </div>
     </div>
@@ -823,8 +837,8 @@ function buildHomePage(posts) {
       <div class="hero-frame">
         ${renderPicture('/assets/images/hero-trading-desk.jpg', 'London proprietary trading desk overlooking City of London skyline with dual monitors displaying disciplined market structure and steady equity curves', { width: 1344, height: 756, priority: true })}
         <div class="hero-caption-bar">
-          <span>London Risk Desk · Direct Consultation</span>
-          <strong>$50 – $3,000 · 15% Payout Split</strong>
+          <span>London Risk Desk · Direct Support</span>
+          <strong>$50–$3,000 · 15% Split</strong>
         </div>
       </div>
     </div>
@@ -835,11 +849,11 @@ function buildHomePage(posts) {
   <div class="container metrics-grid">
     <div class="metric-item">
       <div class="metric-value">5+</div>
-      <div class="metric-label">Years Institutional Trading Experience</div>
+      <div class="metric-label">Years Trading Experience</div>
     </div>
     <div class="metric-item">
       <div class="metric-value">15+</div>
-      <div class="metric-label">Leading Prop Firms Supported</div>
+      <div class="metric-label">Prop Firms Supported</div>
     </div>
     <div class="metric-item">
       <div class="metric-value">350+</div>
@@ -847,56 +861,60 @@ function buildHomePage(posts) {
     </div>
     <div class="metric-item">
       <div class="metric-value">200+</div>
-      <div class="metric-label">Completed Challenge Evaluations</div>
+      <div class="metric-label">Successful Challenges</div>
     </div>
   </div>
 </section>
 
 <section class="firms-strip" aria-label="Supported proprietary trading firms">
   <div class="container firms-inner">
-    <span class="firms-label">Evaluations Supported Across</span>
+    <span class="firms-label">Supported Firms</span>
     <ul class="firms-list">
       <li>FTMO</li>
       <li>FundedNext</li>
       <li>The5ers</li>
       <li>FundingPips</li>
+      <li>Alpha Capital</li>
       <li>E8 Markets</li>
-      <li>MT4 · MT5 · cTrader</li>
     </ul>
   </div>
 </section>
 
 <section class="section">
   <div class="container split-grid">
-    <div class="editorial-photo">
-      ${renderPicture('/assets/images/about-risk-strategy.jpg', 'Senior London trading strategist auditing prop firm drawdown metrics and candlestick market structure', { width: 1152, height: 864 })}
-    </div>
     <div>
-      <span class="eyebrow">About Our Prop Firm Passing Service</span>
-      <h2 class="section-title">Structured Challenge Support Built on Risk Control, Not Reckless Speed</h2>
+      <span class="eyebrow">About Our Service</span>
+      <h2 class="section-title">Built for Consistency, Not Gambling</h2>
       <p class="section-lead">We help traders navigate 1-phase and 2-phase proprietary trading evaluations with calm, rule-compliant execution. Every plan begins with your firm’s daily drawdown ceiling, news restrictions, and minimum trading days.</p>
       <div class="pillars-grid">
         <div class="pillar-card">
-          <h3>1-Phase &amp; 2-Phase Evaluations</h3>
-          <p>Tailored risk calibration for both single-step trailing accounts and two-step static evaluations.</p>
+          <span class="pillar-num">01</span>
+          <h3>1-Phase &amp; 2-Phase Structure</h3>
+          <p>Tailored risk calibration for single-step trailing and two-step static evaluations.</p>
         </div>
         <div class="pillar-card">
+          <span class="pillar-num">02</span>
+          <h3>Drawdown Discipline</h3>
+          <p>Daily &amp; max loss buffers monitored continuously across balance and floating equity.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">03</span>
           <h3>Multi-Firm Rule Expertise</h3>
-          <p>Up-to-date compliance across FTMO, FundedNext, The5ers, FundingPips, and global prop desks.</p>
+          <p>Up-to-date compliance across FTMO, FundedNext, The5ers, FundingPips &amp; leading desks.</p>
         </div>
         <div class="pillar-card">
-          <h3>Capital Preservation First</h3>
-          <p>0.5% to 1% risk caps per position with strict hard stop-losses and zero martingale exposure.</p>
-        </div>
-        <div class="pillar-card">
-          <h3>Direct Desk Transparency</h3>
-          <p>No portals, no sign-up walls—direct human support on Telegram, WhatsApp, and email.</p>
+          <span class="pillar-num">04</span>
+          <h3>Zero-Login Direct Desk</h3>
+          <p>No sign-up walls or portals—direct human support on WhatsApp, Telegram &amp; email.</p>
         </div>
       </div>
-      <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.85rem;">
+      <div style="margin-top:1.85rem;display:flex;flex-wrap:wrap;gap:0.85rem;">
         <a class="btn btn--primary" href="/about">Explore Our Methodology</a>
-        <a class="btn btn--outline" href="${SITE.policyGuide1Path}">Read Complete Challenge Guide</a>
+        <a class="btn btn--outline" href="${SITE.policyGuide1Path}">Read Full Pillar Guide</a>
       </div>
+    </div>
+    <div class="editorial-photo">
+      ${renderPicture('/assets/images/about-risk-strategy.jpg', 'Senior London trading strategist auditing prop firm drawdown metrics and candlestick market structure', { width: 1152, height: 864 })}
     </div>
   </div>
 </section>

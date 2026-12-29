@@ -141,70 +141,114 @@ const previewHtml = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live HD Preview — MyPropFirmPassingService.com (Black &amp; Gold)</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0C0F'/%3E%3Cpath d='M36 44l6.5-9.5L47 38l5.5-14.5' stroke='%23D4AF37' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<title>Live HD Preview — PropFirmPass | MyPropFirmPassingService.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0D11'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' stroke='%23E0B93E' stroke-width='2' fill='none'/%3E%3Crect x='16' y='37' width='5' height='12' rx='1.5' fill='%23E0B93E'/%3E%3Crect x='25' y='31' width='5' height='18' rx='1.5' fill='%23E0B93E'/%3E%3Crect x='34' y='26' width='5' height='23' rx='1.5' fill='%23E0B93E'/%3E%3Crect x='43' y='20' width='5' height='29' rx='1.5' fill='%23E0B93E'/%3E%3Cpath d='M16 32L28 24L35 27L48 15' stroke='%23F4D775' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <style>
 ${prodCss}
 
-/* Preview Chrome & Mobile Toggle Overrides */
+/* Sleek Mobile-First Preview Chrome */
 .preview-bar {
   position: sticky;
   top: 0;
   z-index: 1300;
   background: #040507;
-  color: #F7F6F2;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-  padding: 0.5rem 1rem;
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(224, 185, 62, 0.28);
+  padding: 0.65rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 12px;
+}
+.preview-top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.6rem;
   flex-wrap: wrap;
-  font-size: 12px;
 }
 .preview-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 6px;
+  border: 1px solid rgba(224, 185, 62, 0.42);
+  background: rgba(224, 185, 62, 0.08);
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #E5C65C;
+  letter-spacing: 0.1em;
+  color: #EBC95B;
   text-transform: uppercase;
 }
 .preview-url {
-  flex: 1 1 280px;
-  background: #111317;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 6px;
-  padding: 0.34rem 0.75rem;
-  color: #E2E5EA;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
+  flex: 1 1 220px;
+  background: #0D0F14;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.3rem 0.7rem;
+  color: #B4BCC8;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.preview-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.preview-tabs::-webkit-scrollbar { display: none; }
+.ptab {
+  background: transparent;
+  color: #A7B0BD;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.38rem 0.72rem;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ptab:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.05); }
+.ptab.is-active {
+  background: #171A22;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.16);
+}
 .preview-controls { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
 .pbtn {
-  background: #171A20;
-  color: #F7F6F2;
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  border-radius: 5px;
-  padding: 0.32rem 0.7rem;
+  background: #11141A;
+  color: #E4E7EE;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
-.pbtn:hover, .pbtn.is-active {
-  background: #D4AF37;
-  border-color: #D4AF37;
-  color: #08090B;
+.pbtn:hover { border-color: rgba(224, 185, 62, 0.5); color: #F5DC86; }
+.pbtn.is-active {
+  background: #E0B93E;
+  border-color: #E0B93E;
+  color: #060709;
 }
 .seo-drawer {
   display: none;
-  background: #0D0F13;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
-  padding: 0.9rem 1.25rem;
+  background: #0A0C10;
+  border-bottom: 1px solid rgba(224, 185, 62, 0.32);
+  padding: 0.9rem 1.15rem;
   font-size: 12.5px;
 }
 .seo-drawer.is-open { display: block; }
@@ -212,28 +256,30 @@ ${prodCss}
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 0.75rem;
 }
 .seo-card {
-  background: #14171D;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  background: #11141A;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
   padding: 0.75rem;
 }
-.seo-k { color: #E5C65C; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; margin-bottom: 0.25rem; }
-.seo-v { color: #F7F6F2; word-break: break-word; line-height: 1.45; }
+.seo-k { color: #E0B93E; font-family: var(--font-mono); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 10.5px; margin-bottom: 0.25rem; }
+.seo-v { color: #FFFFFF; word-break: break-word; line-height: 1.45; }
 
-.site-header { top: 43px; }
+.site-header { position: relative; top: 0; }
 .viewport-shell { margin: 0 auto; transition: max-width 240ms ease; background: var(--bg-canvas); }
 .viewport-shell.is-mobile {
   max-width: 390px;
-  border-inline: 1px solid rgba(212, 175, 55, 0.3);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+  border-inline: 1px solid rgba(224, 185, 62, 0.24);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.88);
 }
 .viewport-shell.is-mobile .primary-nav,
-.viewport-shell.is-mobile .header-actions .btn { display: none !important; }
+.viewport-shell.is-mobile .header-actions .btn--telegram-hdr { display: none !important; }
 .viewport-shell.is-mobile .mobile-toggle { display: inline-flex !important; }
+.viewport-shell.is-mobile .header-actions .btn--whatsapp-hdr { padding: 0.48rem 0.95rem; font-size: 0.8rem; }
+.viewport-shell.is-mobile .hero-title { font-size: 2.25rem; }
 .viewport-shell.is-mobile .hero-grid,
 .viewport-shell.is-mobile .split-grid,
 .viewport-shell.is-mobile .packages-grid,
@@ -244,23 +290,42 @@ ${prodCss}
 .viewport-shell.is-mobile .article-layout,
 .viewport-shell.is-mobile .contact-grid,
 .viewport-shell.is-mobile .footer-grid,
-.viewport-shell.is-mobile .metrics-grid,
 .viewport-shell.is-mobile .pillars-grid,
 .viewport-shell.is-mobile .testimonial-grid,
 .viewport-shell.is-mobile .cta-band { grid-template-columns: 1fr !important; }
-.viewport-shell.is-mobile .metric-item { border-left: none; padding-left: 0; }
+.viewport-shell.is-mobile .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.viewport-shell.is-mobile .metric-item { padding: 1.5rem 1rem; border-left: none; border-bottom: 1px solid var(--border-hairline); }
+.viewport-shell.is-mobile .metric-item:nth-child(odd) { padding-left: 0; border-right: 1px solid var(--border-hairline); }
+.viewport-shell.is-mobile .metric-item:nth-child(n + 3) { border-bottom: none; }
+.viewport-shell.is-mobile .hero-ctas .btn,
+.viewport-shell.is-mobile .cta-actions .btn { width: 100%; }
 .mobile-drawer { position: static; inset: auto; }
+@media (max-width: 680px) {
+  .preview-url { display: none; }
+}
 </style>
 </head>
 <body>
 
 <div class="preview-bar">
-  <span class="preview-badge">HD Black &amp; Gold Live Preview</span>
-  <div class="preview-url" id="preview-url">https://mypropfirmpassingservice.com/</div>
-  <div class="preview-controls">
-    <button class="pbtn is-active" id="vp-desktop" type="button">Desktop</button>
-    <button class="pbtn" id="vp-mobile" type="button">Mobile 390px</button>
-    <button class="pbtn" id="seo-toggle" type="button">SEO Inspector</button>
+  <div class="preview-top-row">
+    <span class="preview-badge">Live Preview</span>
+    <div class="preview-url" id="preview-url">https://mypropfirmpassingservice.com/</div>
+    <div class="preview-controls">
+      <button class="pbtn is-active" id="vp-desktop" type="button">Desktop</button>
+      <button class="pbtn" id="vp-mobile" type="button">Mobile</button>
+      <button class="pbtn" id="seo-toggle" type="button">SEO</button>
+    </div>
+  </div>
+  <div class="preview-tabs" id="preview-tabs" role="navigation" aria-label="Preview Pages">
+    <button class="ptab is-active" data-route="/" type="button">Home</button>
+    <button class="ptab" data-route="/about" type="button">About</button>
+    <button class="ptab" data-route="/packages" type="button">Packages (6)</button>
+    <button class="ptab" data-route="/policy" type="button">Policy (2)</button>
+    <button class="ptab" data-route="/blogs" type="button">Blogs (34)</button>
+    <button class="ptab" data-route="/faq" type="button">FAQ</button>
+    <button class="ptab" data-route="/review" type="button">Reviews</button>
+    <button class="ptab" data-route="/contact" type="button">Contact</button>
   </div>
 </div>
 
@@ -268,7 +333,7 @@ ${prodCss}
   <div class="seo-grid">
     <div class="seo-card"><div class="seo-k">&lt;title&gt; Tag</div><div class="seo-v" id="seo-title"></div></div>
     <div class="seo-card"><div class="seo-k">Meta Description</div><div class="seo-v" id="seo-desc"></div></div>
-    <div class="seo-card"><div class="seo-k">Canonical URL</div><div class="seo-v" id="seo-canon" style="font-family:monospace;"></div></div>
+    <div class="seo-card"><div class="seo-k">Canonical URL</div><div class="seo-v" id="seo-canon" style="font-family:var(--font-mono);"></div></div>
     <div class="seo-card"><div class="seo-k">Structured Data &amp; Audit</div><div class="seo-v" id="seo-schema"></div></div>
   </div>
 </div>
@@ -279,13 +344,17 @@ ${prodCss}
       <a class="brand-logo" href="/" data-route="/">
         <span class="brand-mark" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-            <path d="M12 48V16h13c7 0 11.5 4 11.5 10s-4.5 10-11.5 10h-6v12h-7zm7-15h5.8c3.2 0 5.2-1.6 5.2-4.1s-2-4-5.2-4H19v8.1z" fill="#F7F6F2"/>
-            <path d="M36 46l8-11 5.5 4.5L56 21" stroke="#D4AF37" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="13" y="38" width="6" height="14" rx="1.8" fill="#E0B93E"/>
+            <rect x="23" y="31" width="6" height="21" rx="1.8" fill="#E0B93E"/>
+            <rect x="33" y="25" width="6" height="27" rx="1.8" fill="#E0B93E"/>
+            <rect x="43" y="18" width="6" height="34" rx="1.8" fill="#E0B93E"/>
+            <path d="M13 31L27 22L35 25.5L49 12" stroke="#F5DC86" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40.5 12H49V20.5" stroke="#F5DC86" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-name">Prop Firm Passing</span>
-          <span class="brand-sub">London Advisory Desk</span>
+          <span class="brand-name">PropFirmPass</span>
+          <span class="brand-sub">PROP FIRM PASSING</span>
         </span>
       </a>
 
@@ -301,10 +370,10 @@ ${prodCss}
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn--outline btn--sm" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn--primary btn--sm" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Start on Telegram</a>
+        <a class="btn btn--outline btn--sm btn--telegram-hdr" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="btn btn--primary btn--sm btn--whatsapp-hdr" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
         <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Open menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
@@ -322,8 +391,8 @@ ${prodCss}
       <a href="/contact" data-route="/contact">Contact</a>
     </nav>
     <div class="mobile-drawer-ctas">
-      <a class="btn btn--primary btn--block" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Text Us on Telegram</a>
-      <a class="btn btn--outline btn--block" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>
+      <a class="btn btn--primary btn--block" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">Text us on WhatsApp</a>
+      <a class="btn btn--outline btn--block" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Text us on Telegram</a>
     </div>
   </div>
 
@@ -336,16 +405,25 @@ ${prodCss}
           <a class="brand-logo" href="/" data-route="/">
             <span class="brand-mark" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-                <path d="M12 48V16h13c7 0 11.5 4 11.5 10s-4.5 10-11.5 10h-6v12h-7zm7-15h5.8c3.2 0 5.2-1.6 5.2-4.1s-2-4-5.2-4H19v8.1z" fill="#F7F6F2"/>
-                <path d="M36 46l8-11 5.5 4.5L56 21" stroke="#D4AF37" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="13" y="38" width="6" height="14" rx="1.8" fill="#E0B93E"/>
+                <rect x="23" y="31" width="6" height="21" rx="1.8" fill="#E0B93E"/>
+                <rect x="33" y="25" width="6" height="27" rx="1.8" fill="#E0B93E"/>
+                <rect x="43" y="18" width="6" height="34" rx="1.8" fill="#E0B93E"/>
+                <path d="M13 31L27 22L35 25.5L49 12" stroke="#F5DC86" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M40.5 12H49V20.5" stroke="#F5DC86" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
             <span class="brand-text">
-              <span class="brand-name">Prop Firm Passing Service</span>
-              <span class="brand-sub">mypropfirmpassingservice.com</span>
+              <span class="brand-name">PropFirmPass</span>
+              <span class="brand-sub">LONDON, UK</span>
             </span>
           </a>
-          <p>Disciplined 1-phase and 2-phase proprietary trading challenge support for FTMO, FundedNext, The5ers, FundingPips, and leading firms. Direct specialist consultation with zero account sign-up required.</p>
+          <div class="footer-direct-row">
+            <a href="mailto:${SITE.email}">${SITE.email}</a>
+            <a href="${SITE.phoneHref}">${SITE.phoneDisplay}</a>
+            <a href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">@mypropfirmpassingservice</a>
+          </div>
+          <p>Disciplined 1-phase and 2-phase proprietary trading challenge support for FTMO, FundedNext, The5ers, FundingPips, and leading firms. Zero public login or sign-up required.</p>
         </div>
 
         <div class="footer-col">
@@ -373,15 +451,15 @@ ${prodCss}
         <div class="footer-col">
           <h3>Direct Desk Contact</h3>
           <ul class="footer-links">
-            <li><a href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Telegram: @mypropfirmpassingservice</a></li>
             <li><a href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp: ${SITE.phoneDisplay}</a></li>
+            <li><a href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Telegram: @mypropfirmpassingservice</a></li>
             <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
             <li><span>${SITE.location}</span></li>
           </ul>
         </div>
       </div>
 
-      <div class="footer-disclaimer">${SITE.disclaimer}</div>
+      <div class="footer-disclaimer"><strong>Risk Disclaimer:</strong> ${SITE.disclaimer.replace(/^Risk Disclaimer:\s*/i, '')} <strong>Zero public login or sign-up required.</strong></div>
 
       <div class="footer-bottom">
         <span>&copy; 2026 MyPropFirmPassingService.com — All rights reserved.</span>
@@ -485,7 +563,7 @@ ${prodCss}
           <span class="eyebrow">Pillar Guide 0\${i+1} · \${g.readTime}</span>
           <h3><a href="\${g.path}" data-route="\${g.path}">\${g.title}</a></h3>
           <p>\${g.summary}</p>
-          <a class="text-link" href="\${g.path}" data-route="\${g.path}">Read Full Pillar Guide &rarr;</a>
+          <a class="text-link" href="\${g.path}" data-route="\${g.path}">Read full guide &rarr;</a>
         </div>
       </article>\`).join('') + '</div>';
   }
@@ -497,7 +575,7 @@ ${prodCss}
         <div class="blog-meta"><span class="blog-cat">\${p.category}</span><span>&middot;</span><span>\${fmtDate(p.date)}</span><span>&middot;</span><span>\${p.readTime}</span></div>
         <h3><a href="/blog/\${p.slug}" data-route="/blog/\${p.slug}">\${p.title}</a></h3>
         <p class="blog-excerpt">\${p.description}</p>
-        <a class="text-link" href="/blog/\${p.slug}" data-route="/blog/\${p.slug}">Read Full Article (\${p.wordCount} words) &rarr;</a>
+        <a class="text-link" href="/blog/\${p.slug}" data-route="/blog/\${p.slug}">Read full article (\${p.wordCount} words) &rarr;</a>
       </div>
     </article>\`;
   }
@@ -513,13 +591,13 @@ ${prodCss}
   function renderCta() {
     return \`<section class="section"><div class="container"><div class="cta-band">
       <div>
-        <span class="eyebrow">Direct London Support · No Login or Registration</span>
+        <span class="eyebrow">Direct London Support · Zero Sign-Up Required</span>
         <h2>Ready to Approach Your Next Prop Firm Challenge With Discipline?</h2>
-        <p>Share your chosen proprietary firm (FTMO, FundedNext, The5ers, FundingPips) and account size directly with our specialists. Transparent pricing, strict risk budgeting, and immediate responses.</p>
+        <p>Share your chosen proprietary firm (FTMO, FundedNext, The5ers, FundingPips) and account size directly with our specialists. Transparent pricing, strict drawdown control, and immediate human replies.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn--primary btn--lg" href="\${SITE.telegram}" target="_blank" rel="noopener noreferrer">Text Us on Telegram</a>
-        <a class="btn btn--outline btn--lg" href="\${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>
+        <a class="btn btn--primary btn--lg" href="\${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">Text us on WhatsApp</a>
+        <a class="btn btn--outline btn--lg" href="\${SITE.telegram}" target="_blank" rel="noopener noreferrer">Text us on Telegram</a>
       </div>
     </div></div></section>\`;
   }
@@ -541,6 +619,9 @@ ${prodCss}
       if (a.getAttribute('data-route') === baseNav) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
+    document.querySelectorAll('#preview-tabs .ptab').forEach(btn => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-route') === baseNav);
+    });
 
     if (route === '/') {
       updateSeo({
@@ -550,52 +631,58 @@ ${prodCss}
         schema: 'ProfessionalService + WebSite + OfferCatalog + FAQPage'
       });
       root.innerHTML = \`
-        <section class="hero"><div class="container hero-grid">
-          <div>
-            <span class="eyebrow">London Proprietary Trading Advisory · 1-Phase &amp; 2-Phase</span>
-            <h1 class="hero-title">Professional Prop Firm Passing Service – Get Funded With Confidence</h1>
-            <p class="hero-lead">Disciplined proprietary trading challenge support for FTMO, FundedNext, The5ers, FundingPips, and leading firms. Built around strict daily drawdown control, transparent risk management, and direct specialist contact—with zero sign-up or login barriers.</p>
-            <div class="hero-ctas">
-              <a class="btn btn--primary btn--lg" href="\${SITE.telegram}" target="_blank" rel="noopener noreferrer">Text Us on Telegram</a>
-              <a class="btn btn--outline btn--lg" href="\${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">Text Us on WhatsApp</a>
-              <a class="btn btn--ghost-light btn--lg" href="/packages" data-route="/packages">View All 6 Packages</a>
+        <section class="hero">
+          <div class="hero-backdrop" aria-hidden="true"><img src="\${imgSrc('/assets/images/hero-trading-desk.jpg')}" alt=""></div>
+          <div class="container hero-grid">
+            <div>
+              <span class="hero-eyebrow">FTMO &nbsp;&middot;&nbsp; FUNDEDNEXT &nbsp;&middot;&nbsp; THE5ERS &nbsp;&middot;&nbsp; FUNDINGPIPS</span>
+              <h1 class="hero-title">Professional Prop Firm Passing Service</h1>
+              <p class="hero-lead">Disciplined 1-phase and 2-phase challenge support backed by strict drawdown control, structured execution, and direct human communication. Zero login or sign-up required.</p>
+              <div class="hero-ctas">
+                <a class="btn btn--primary btn--lg" href="\${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">Text us on WhatsApp</a>
+                <a class="btn btn--outline btn--lg" href="\${SITE.telegram}" target="_blank" rel="noopener noreferrer">Text us on Telegram</a>
+              </div>
+              <div class="hero-meta-strip">
+                <span class="hero-meta-item">✓ Zero Login or Sign-Up</span>
+                <span class="hero-meta-item">✓ $2K to $1M Allocations</span>
+                <span class="hero-meta-item">✓ Strict Drawdown Control</span>
+              </div>
             </div>
-            <div class="hero-meta-strip">
-              <span class="hero-meta-item">✓ Zero Account Sign-Up</span>
-              <span class="hero-meta-item">✓ $2K to $1M Allocations</span>
-              <span class="hero-meta-item">✓ Strict Drawdown Discipline</span>
+            <div class="hero-media">
+              <div class="hero-frame">
+                <img src="\${imgSrc('/assets/images/hero-trading-desk.jpg')}" alt="London black and gold proprietary trading desk">
+                <div class="hero-caption-bar"><span>London Risk Desk · Direct Support</span><strong>$50–$3,000 · 15% Split</strong></div>
+              </div>
             </div>
           </div>
-          <div class="hero-media">
-            <div class="hero-frame">
-              <img src="\${imgSrc('/assets/images/hero-trading-desk.jpg')}" alt="London black and gold proprietary trading desk">
-              <div class="hero-caption-bar"><span>London Risk Desk · Direct Consultation</span><strong>$50 – $3,000 · 15% Payout Split</strong></div>
-            </div>
-          </div>
-        </div></section>
+        </section>
         <section class="metrics-band"><div class="container metrics-grid">
-          <div class="metric-item"><div class="metric-value">5+</div><div class="metric-label">Years Institutional Trading Experience</div></div>
-          <div class="metric-item"><div class="metric-value">15+</div><div class="metric-label">Leading Prop Firms Supported</div></div>
+          <div class="metric-item"><div class="metric-value">5+</div><div class="metric-label">Years Trading Experience</div></div>
+          <div class="metric-item"><div class="metric-value">15+</div><div class="metric-label">Prop Firms Supported</div></div>
           <div class="metric-item"><div class="metric-value">350+</div><div class="metric-label">Funded Accounts Supported</div></div>
-          <div class="metric-item"><div class="metric-value">200+</div><div class="metric-label">Completed Challenge Evaluations</div></div>
+          <div class="metric-item"><div class="metric-value">200+</div><div class="metric-label">Successful Challenges</div></div>
         </div></section>
         <section class="firms-strip"><div class="container firms-inner">
-          <span class="firms-label">Evaluations Supported Across</span>
-          <ul class="firms-list"><li>FTMO</li><li>FundedNext</li><li>The5ers</li><li>FundingPips</li><li>E8 Markets</li><li>MT4 · MT5 · cTrader</li></ul>
+          <span class="firms-label">Supported Firms</span>
+          <ul class="firms-list"><li>FTMO</li><li>FundedNext</li><li>The5ers</li><li>FundingPips</li><li>Alpha Capital</li><li>E8 Markets</li></ul>
         </div></section>
         <section class="section"><div class="container split-grid">
-          <div class="editorial-photo"><img src="\${imgSrc('/assets/images/about-risk-strategy.jpg')}" alt="London trading strategist"></div>
           <div>
-            <span class="eyebrow">About Our Prop Firm Passing Service</span>
-            <h2 class="section-title">Structured Challenge Support Built on Risk Control, Not Reckless Speed</h2>
+            <span class="eyebrow">About Our Service</span>
+            <h2 class="section-title">Built for Consistency, Not Gambling</h2>
             <p class="section-lead">We help traders navigate 1-phase and 2-phase proprietary evaluations with calm, rule-compliant execution calibrated to your firm’s exact daily drawdown ceiling and trading rules.</p>
             <div class="pillars-grid">
-              <div class="pillar-card"><h3>1-Phase &amp; 2-Phase</h3><p>Tailored risk calibration for single-step trailing and two-step static evaluations.</p></div>
-              <div class="pillar-card"><h3>Multi-Firm Expertise</h3><p>Up-to-date compliance across FTMO, FundedNext, The5ers, and FundingPips.</p></div>
-              <div class="pillar-card"><h3>Capital Preservation</h3><p>0.5%–1% risk caps per setup with hard stop-losses and zero martingale.</p></div>
-              <div class="pillar-card"><h3>Direct Transparency</h3><p>No sign-up portals—direct London desk support via Telegram &amp; WhatsApp.</p></div>
+              <div class="pillar-card"><span class="pillar-num">01</span><h3>1-Phase &amp; 2-Phase Structure</h3><p>Tailored risk calibration for single-step trailing and two-step static evaluations.</p></div>
+              <div class="pillar-card"><span class="pillar-num">02</span><h3>Drawdown Discipline</h3><p>Daily &amp; max loss buffers monitored continuously across balance and floating equity.</p></div>
+              <div class="pillar-card"><span class="pillar-num">03</span><h3>Multi-Firm Rule Expertise</h3><p>Up-to-date compliance across FTMO, FundedNext, The5ers, FundingPips &amp; leading desks.</p></div>
+              <div class="pillar-card"><span class="pillar-num">04</span><h3>Zero-Login Direct Desk</h3><p>No sign-up walls or portals—direct human support on WhatsApp, Telegram &amp; email.</p></div>
+            </div>
+            <div style="margin-top:1.85rem;display:flex;flex-wrap:wrap;gap:0.85rem;">
+              <a class="btn btn--primary" href="/about" data-route="/about">Explore Our Methodology</a>
+              <a class="btn btn--outline" href="\${SITE.policyGuide1Path}" data-route="\${SITE.policyGuide1Path}">Read Full Pillar Guide</a>
             </div>
           </div>
+          <div class="editorial-photo"><img src="\${imgSrc('/assets/images/about-risk-strategy.jpg')}" alt="London trading strategist"></div>
         </div></section>
         <section class="section section--surface"><div class="container">
           <div class="section-header section-header--split">
@@ -972,6 +1059,13 @@ ${prodCss}
     document.getElementById('vp-mobile').classList.add('is-active');
     document.getElementById('vp-desktop').classList.remove('is-active');
   };
+
+  document.querySelectorAll('#preview-tabs .ptab').forEach(btn => {
+    btn.onclick = () => {
+      const target = btn.getAttribute('data-route');
+      if (target) navigate(target);
+    };
+  });
 
   navigate('/');
 })();
