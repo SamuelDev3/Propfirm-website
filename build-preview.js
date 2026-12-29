@@ -303,6 +303,144 @@ ${prodCss}
 @media (max-width: 680px) {
   .preview-url { display: none; }
 }
+
+/* Tawk.to Live Chat Preview Widget (auto-hides when live Tawk.to script loads) */
+.tawk-preview-wrap {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1400;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.tawk-preview-wrap.is-live-loaded { display: none !important; }
+.tawk-preview-panel {
+  display: none;
+  width: min(340px, calc(100vw - 32px));
+  background: #0D0F14;
+  border: 1px solid rgba(224, 185, 62, 0.38);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82);
+}
+.tawk-preview-panel.is-open { display: block; }
+.tawk-preview-head {
+  background: linear-gradient(135deg, #1E1A0F 0%, #11141A 100%);
+  border-bottom: 1px solid rgba(224, 185, 62, 0.25);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tawk-preview-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tawk-online-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+  flex-shrink: 0;
+}
+.tawk-preview-title strong { display: block; color: #FFFFFF; font-size: 13.5px; line-height: 1.2; }
+.tawk-preview-title span { display: block; color: #E0B93E; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+.tawk-close-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #E4E7EE;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.tawk-preview-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #08090C;
+}
+.tawk-msg {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 90%;
+}
+.tawk-msg--agent {
+  background: #141820;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #E4E7EE;
+  align-self: flex-start;
+}
+.tawk-msg--user {
+  background: linear-gradient(180deg, #E8C54F 0%, #D3A82E 100%);
+  color: #060709;
+  font-weight: 600;
+  align-self: flex-end;
+}
+.tawk-preview-foot {
+  padding: 10px 12px;
+  background: #0D0F14;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  gap: 8px;
+}
+.tawk-preview-foot input {
+  flex: 1;
+  min-width: 0;
+  background: #060709;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  padding: 8px 12px;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-family: var(--font-sans);
+}
+.tawk-preview-foot input:focus { outline: none; border-color: #E0B93E; }
+.tawk-preview-foot button {
+  background: #E0B93E;
+  color: #060709;
+  border: none;
+  border-radius: 9999px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tawk-preview-meta {
+  padding: 6px 14px 10px;
+  background: #0D0F14;
+  font-size: 11px;
+  color: #7C8594;
+  text-align: center;
+}
+.tawk-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(247, 224, 146, 0.6);
+  background: linear-gradient(180deg, #E8C54F 0%, #D3A82E 100%);
+  color: #060709;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 6px 20px rgba(224, 185, 62, 0.3);
+}
+.tawk-fab:hover { transform: translateY(-2px); }
 </style>
 </head>
 <body>
@@ -1068,8 +1206,82 @@ ${prodCss}
   });
 
   navigate('/');
+
+  const tawkFab = document.getElementById('tawk-fab');
+  const tawkPanel = document.getElementById('tawk-panel');
+  const tawkClose = document.getElementById('tawk-close');
+  const tawkForm = document.getElementById('tawk-form');
+  const tawkInput = document.getElementById('tawk-input');
+  const tawkBody = document.getElementById('tawk-body');
+  if (tawkFab && tawkPanel) {
+    tawkFab.onclick = () => tawkPanel.classList.toggle('is-open');
+    tawkClose.onclick = () => tawkPanel.classList.remove('is-open');
+    tawkForm.onsubmit = (e) => {
+      e.preventDefault();
+      const val = tawkInput.value.trim();
+      if (!val) return;
+      const u = document.createElement('div');
+      u.className = 'tawk-msg tawk-msg--user';
+      u.textContent = val;
+      tawkBody.appendChild(u);
+      tawkInput.value = '';
+      setTimeout(() => {
+        const a = document.createElement('div');
+        a.className = 'tawk-msg tawk-msg--agent';
+        a.innerHTML = 'Thanks! On your live domain this connects straight to your Tawk.to dashboard (<code>6a5564fcf9a2241d47e6e561</code>). You can also reach us instantly on <a href="' + SITE.whatsapp + '" target="_blank" style="color:#E0B93E;text-decoration:underline;font-weight:700;">WhatsApp</a>.';
+        tawkBody.appendChild(a);
+        tawkBody.scrollTop = tawkBody.scrollHeight;
+      }, 320);
+      tawkBody.scrollTop = tawkBody.scrollHeight;
+    };
+  }
 })();
 </script>
+
+<div class="tawk-preview-wrap" id="tawk-preview-wrap" aria-label="Tawk.to Live Chat">
+  <div class="tawk-preview-panel" id="tawk-panel" role="dialog" aria-label="Live Support Chat">
+    <div class="tawk-preview-head">
+      <div class="tawk-preview-title">
+        <span class="tawk-online-dot" aria-hidden="true"></span>
+        <div>
+          <strong>PropFirmPass Live Support</strong>
+          <span>Tawk.to Connected · Online</span>
+        </div>
+      </div>
+      <button class="tawk-close-btn" id="tawk-close" type="button" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="tawk-preview-body" id="tawk-body">
+      <div class="tawk-msg tawk-msg--agent">Welcome to PropFirmPass! Share your prop firm (FTMO, FundedNext, The5ers, FundingPips) and account size to get started—zero sign-up required.</div>
+    </div>
+    <form class="tawk-preview-foot" id="tawk-form">
+      <input id="tawk-input" type="text" placeholder="Type a message..." autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+    <div class="tawk-preview-meta">Powered by Tawk.to · Embedded live across all 44 site pages</div>
+  </div>
+  <button class="tawk-fab" id="tawk-fab" type="button">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Live Chat</span>
+  </button>
+</div>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+Tawk_API.onLoad = function(){
+  var w = document.getElementById('tawk-preview-wrap');
+  if (w) w.classList.add('is-live-loaded');
+};
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6a5564fcf9a2241d47e6e561/default';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
 </body>
 </html>`;
 
