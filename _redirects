@@ -8,10 +8,6 @@
 /signup           /packages  301
 /sign-up          /packages  301
 
-# Normalize legacy /blog index to /blogs
-/blog             /blogs     301
-/blog/            /blogs     301
-
 # Clean legacy .html extensions to canonical directory URLs
 /index.html       /          301
 /about.html       /about     301

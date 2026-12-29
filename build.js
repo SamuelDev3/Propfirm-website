@@ -75,11 +75,15 @@ function formatRssDate(isoDate) {
 }
 
 function renderPicture(imgPath, alt, { width = 1344, height = 756, priority = false, className = '' } = {}) {
-  const webpPath = imgPath.replace(/\.jpg$/i, '.webp');
   const loadingAttr = priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
   const cls = className ? ` class="${escHtml(className)}"` : '';
-  return `<picture>
-  <source srcset="${escHtml(webpPath)}" type="image/webp">
+  const hasJpgExt = /\.(jpe?g|png)$/i.test(imgPath);
+  const webpPath = hasJpgExt ? imgPath.replace(/\.(jpe?g|png)$/i, '.webp') : '';
+  const webpDisk = webpPath ? path.join(ROOT, webpPath.replace(/^\//, '')) : '';
+  const sourceHtml = webpPath && fs.existsSync(webpDisk)
+    ? `\n  <source srcset="${escHtml(webpPath)}" type="image/webp">`
+    : '';
+  return `<picture>${sourceHtml}
   <img src="${escHtml(imgPath)}" alt="${escHtml(alt)}" width="${width}" height="${height}" ${loadingAttr} decoding="async"${cls}>
 </picture>`;
 }
@@ -126,6 +130,11 @@ function parseFrontmatter(raw) {
 
 function renderInline(text) {
   let out = escHtml(text);
+  // Inline images ![alt](url)
+  out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
+    const cleanUrl = url.replace(/&amp;/g, '&').trim();
+    return `<img src="${escHtml(cleanUrl)}" alt="${escHtml(alt)}" loading="lazy" decoding="async" class="prose-inline-img">`;
+  });
   // Inline code
   out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
   // Markdown links [label](url)
@@ -165,6 +174,27 @@ function parseMarkdown(md) {
     const trimmed = line.trim();
 
     if (!trimmed) {
+      i++;
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^([-*_])\1{2,}$/.test(trimmed)) {
+      html.push('<hr>');
+      i++;
+      continue;
+    }
+
+    // Standalone image figure ![alt](url)
+    const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch) {
+      const alt = imgMatch[1].trim();
+      const src = imgMatch[2].trim();
+      html.push(
+        `<figure class="prose-figure"><img src="${escHtml(src)}" alt="${escHtml(alt)}" loading="lazy" decoding="async">${
+          alt ? `<figcaption>${escHtml(alt)}</figcaption>` : ''
+        }</figure>`
+      );
       i++;
       continue;
     }
@@ -254,7 +284,7 @@ function parseMarkdown(md) {
     while (
       i < lines.length &&
       lines[i].trim() &&
-      !/^(#{2,4}\s+|[-*]\s+|\d+\.\s+|>|\|)/.test(lines[i].trim())
+      !/^(#{2,4}\s+|[-*]\s+|\d+\.\s+|>|\||!\[|([-*_])\1{2,}$)/.test(lines[i].trim())
     ) {
       paraLines.push(lines[i].trim());
       i++;
@@ -283,17 +313,21 @@ function loadPosts() {
     const { html, toc } = parseMarkdown(body);
     const words = body.split(/\s+/).filter(Boolean).length;
     const readMinutes = Math.max(4, Math.round(words / 215));
+    const description = meta.description || '';
     return {
       title: meta.title || slug,
       slug,
+      file: `/content/posts/${file}`,
       url: `/blog/${slug}`,
+      readerUrl: `/post.html?slug=${slug}`,
       canonicalUrl: `${SITE.origin}/blog/${slug}`,
       date: meta.date || '2026-11-17',
       updated: meta.updated || '2026-12-28',
       category: meta.category || 'Prop Firm Passing',
-      description: meta.description || '',
+      description,
+      excerpt: description,
       keywords: meta.keywords || 'prop firm passing service, funded trading challenge',
-      image: meta.image || '/assets/images/blog-challenge-guide.jpg',
+      image: meta.image || '/assets/images/blog/blog-challenge-guide.jpg',
       imageAlt: meta.imageAlt || meta.title || 'Prop firm trading analysis',
       readTime: meta.readTime || `${readMinutes} min read`,
       wordCount: words,
@@ -418,6 +452,8 @@ function renderLayout({
   ogImageAlt = 'Prop Firm Passing Service — London Institutional Trading Desk',
   schemaGraph = [],
   showProgressBar = false,
+  robotsMeta = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  extraScripts = '',
   bodyHtml
 }) {
   const canonicalUrl = canonicalPath === '/' ? `${SITE.origin}/` : `${SITE.origin}${canonicalPath}`;
@@ -438,7 +474,7 @@ function renderLayout({
   <title>${escHtml(title)}</title>
   <meta name="description" content="${escHtml(description)}">
   <meta name="keywords" content="${escHtml(keywords || 'prop firm passing service, FTMO challenge passing, FundedNext, The5ers, FundingPips, funded trading account')}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="${escHtml(robotsMeta)}">
   <meta name="theme-color" content="#060709">
   <link rel="canonical" href="${escHtml(canonicalUrl)}">
   <link rel="alternate" type="application/rss+xml" title="Prop Firm Passing Service — Trading Insights RSS" href="${SITE.origin}/rss.xml">
@@ -599,6 +635,7 @@ function renderLayout({
   </footer>
 
   <script src="/assets/js/main.js" defer></script>
+  ${extraScripts}
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">
   var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
@@ -1968,6 +2005,209 @@ ${posts
 }
 
 /* --------------------------------------------------------------------------
+   Pages CMS + Cloudflare Pages Dynamic Templates (blog.html & post.html)
+   -------------------------------------------------------------------------- */
+function buildPagesCmsTemplates(posts) {
+  const latest = posts[0];
+
+  // 1. /blog (blog.html) — Dynamic posts.json card grid with SSR fallback
+  const blogCrumbs = [
+    { name: 'Home', href: '/' },
+    { name: 'Blog', href: '/blog' }
+  ];
+  const blogCollectionSchema = {
+    '@type': 'CollectionPage',
+    name: 'PropFirmPass Blog — Prop Firm Challenge Guides & Risk Management',
+    url: `${SITE.origin}/blog`,
+    description:
+      'Explore all prop firm passing guides, daily drawdown breakdowns, and 2026 firm comparisons dynamically powered by Markdown and Pages CMS.'
+  };
+
+  const blogHtmlBody = `
+<section class="page-hero">
+  <div class="container">
+    ${renderBreadcrumbs(blogCrumbs)}
+    <span class="eyebrow">Pages CMS Markdown Blog · <span id="dynamic-post-count">${posts.length}</span> Published Articles</span>
+    <h1>Prop Firm Passing Blog &amp; Trading Insights</h1>
+    <p class="section-lead">Browse our complete library of prop firm challenge strategies, daily drawdown playbooks, and 2026 firm comparisons—automatically updated from Markdown posts on every Cloudflare Pages deploy.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="blog-controls">
+      <div class="filter-pills" id="dynamic-filter-pills" role="group" aria-label="Filter articles by category"></div>
+      <div class="blog-search-wrap">
+        <label for="dynamic-blog-search" class="skip-link">Search blog articles</label>
+        <input type="search" id="dynamic-blog-search" class="field-input" placeholder="Search FTMO, drawdown, EA, FundedNext..." aria-label="Search blog articles">
+      </div>
+    </div>
+
+    <div class="blog-grid" id="dynamic-blog-grid">
+      ${posts
+        .slice(0, 6)
+        .map(
+          (p) => `<article class="blog-card">
+        <a class="blog-card-thumb" href="${p.url}">
+          ${renderPicture(p.image, p.imageAlt, { width: 1344, height: 756 })}
+        </a>
+        <div class="blog-card-content">
+          <div class="blog-meta">
+            <span class="blog-cat">${escHtml(p.category)}</span>
+            <span>&middot;</span>
+            <time datetime="${escHtml(p.date)}">${escHtml(formatDateReadable(p.date))}</time>
+            <span>&middot;</span>
+            <span>${escHtml(p.readTime)}</span>
+          </div>
+          <h3><a href="${p.url}">${escHtml(p.title)}</a></h3>
+          <p class="blog-excerpt">${escHtml(p.description)}</p>
+          <a class="text-link" href="${p.url}">Read More &rarr;</a>
+        </div>
+      </article>`
+        )
+        .join('\n')}
+    </div>
+
+    <nav class="pagination" aria-label="Blog pagination">
+      <span class="pagination-status" id="dynamic-pagination-status">Showing 1–${Math.min(20, posts.length)} of ${posts.length} articles</span>
+      <div class="pagination-links" id="dynamic-pagination-links"></div>
+    </nav>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-header section-header--split">
+      <div>
+        <span class="eyebrow">Featured Pillar Handbooks</span>
+        <h2 class="section-title">Essential Funded Challenge Guides</h2>
+      </div>
+      <a class="btn btn--outline" href="/policy">View Policy Hub &rarr;</a>
+    </div>
+    ${renderPolicyGuidesSection('h2')}
+  </div>
+</section>
+${renderCtaBand()}`;
+
+  writePage(
+    'blog.html',
+    renderLayout({
+      title: 'Blog Archive — Prop Firm Passing Guides & Strategy | PropFirmPass',
+      description:
+        'Browse all prop firm passing guides, daily drawdown breakdowns, and 2026 firm comparisons dynamically powered by Markdown & Pages CMS on PropFirmPass.',
+      keywords:
+        'prop firm passing blog, FTMO challenge guides, FundedNext tips, The5ers evaluation, prop firm risk management articles',
+      canonicalPath: '/blog',
+      activeNav: '/blogs',
+      schemaGraph: [blogCollectionSchema, breadcrumbSchema(blogCrumbs)],
+      extraScripts: '<script src="/assets/js/blog-reader.js" defer></script>',
+      bodyHtml: blogHtmlBody
+    })
+  );
+
+  // 2. /post.html — Dynamic Markdown Article Reader Template
+  const postCrumbs = [
+    { name: 'Home', href: '/' },
+    { name: 'Blog', href: '/blog' },
+    { name: latest ? latest.title.slice(0, 48) + (latest.title.length > 48 ? '…' : '') : 'Article', href: '/post.html' }
+  ];
+  const postReaderHtml = `
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li aria-current="page" id="md-post-crumb">${escHtml(postCrumbs[2].name)}</li>
+      </ol>
+    </nav>
+    <span class="eyebrow" id="md-post-eyebrow">${escHtml(latest ? `${latest.category} · ${formatDateReadable(latest.date)} · ${latest.readTime}` : 'Prop Firm Passing Insights')}</span>
+    <h1 id="md-post-title">${escHtml(latest ? latest.title : 'Prop Firm Trading Article')}</h1>
+    <p class="section-lead" id="md-post-lead">${escHtml(latest ? latest.description : 'Loading Markdown article from content/posts/...')}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container article-layout">
+    <article>
+      <div class="article-cover">
+        <img id="md-post-cover" src="${escHtml(latest ? latest.image : '/assets/images/blog/blog-challenge-guide.jpg')}" alt="${escHtml(latest ? latest.imageAlt : 'Prop firm trading analysis')}" width="1344" height="756" loading="eager" decoding="async">
+      </div>
+
+      <div class="article-byline">
+        <span><strong>Author:</strong> London Trading Research Desk</span>
+        <span><strong>Published:</strong> <time id="md-post-published">${escHtml(latest ? formatDateReadable(latest.date) : '')}</time></span>
+        <span><strong>Updated:</strong> <time id="md-post-updated">${escHtml(latest ? formatDateReadable(latest.updated) : '')}</time></span>
+        <span><strong>Read Time:</strong> <span id="md-post-readtime">${escHtml(latest ? latest.readTime : '')}</span></span>
+      </div>
+
+      <div class="prose" id="md-post-body">
+        <p>Loading Markdown article&hellip;</p>
+      </div>
+
+      <div class="callout-box" style="margin-top:2.25rem;">
+        <span class="eyebrow" style="margin-bottom:0.45rem;">Essential Policy &amp; Strategy Handbooks</span>
+        <p style="margin-bottom:0.65rem;">Continue your preparation with our two flagship institutional guides:</p>
+        <ul style="margin-left:1.2rem;display:flex;flex-direction:column;gap:0.45rem;">
+          <li><a href="${SITE.policyGuide1Path}" style="font-weight:700;text-decoration:underline;color:var(--gold-400);">${escHtml(SITE.policyGuide1Title)}</a></li>
+          <li><a href="${SITE.policyGuide2Path}" style="font-weight:700;text-decoration:underline;color:var(--gold-400);">${escHtml(SITE.policyGuide2Title)}</a></li>
+        </ul>
+      </div>
+
+      <nav id="md-adjacent-nav" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border-hairline);" aria-label="Adjacent articles"></nav>
+    </article>
+
+    <aside class="article-sidebar" aria-label="Article table of contents and consultation">
+      <div class="toc-box" id="md-toc-box">
+        <div class="toc-title">Table of Contents</div>
+        <ul class="toc-list" id="md-toc-list"></ul>
+      </div>
+      <div class="sidebar-cta">
+        <h3>Need Structured Challenge Support?</h3>
+        <p>Zero login or sign-up. Message our London desk directly with your firm and account tier.</p>
+        <div style="display:flex;flex-direction:column;gap:0.55rem;">
+          <a class="btn btn--primary btn--sm btn--block" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">Text us on WhatsApp</a>
+          <a class="btn btn--outline btn--sm btn--block" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Text us on Telegram</a>
+          <a class="btn btn--outline btn--sm btn--block" href="/packages">View Packages ($50–$3K)</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-header section-header--split">
+      <div>
+        <span class="eyebrow">Related Guides</span>
+        <h2 class="section-title">Keep Reading</h2>
+      </div>
+      <a class="btn btn--outline" href="/blog">Browse All ${posts.length} Articles &rarr;</a>
+    </div>
+    <div class="blog-grid" id="md-related-grid"></div>
+  </div>
+</section>`;
+
+  writePage(
+    'post.html',
+    renderLayout({
+      title: 'Markdown Article Reader — Prop Firm Insights | PropFirmPass',
+      description:
+        'Read full-length Markdown prop firm challenge guides, drawdown playbooks, and funded trading strategies cleanly formatted with TOC and dynamic SEO metadata.',
+      keywords: 'prop firm passing guide, funded trading article, Markdown blog reader, FTMO strategy',
+      canonicalPath: '/post.html',
+      activeNav: '/blogs',
+      ogType: 'article',
+      showProgressBar: true,
+      robotsMeta: 'noindex, follow',
+      schemaGraph: [breadcrumbSchema(postCrumbs)],
+      extraScripts: '<script src="/assets/js/blog-reader.js" defer></script>',
+      bodyHtml: postReaderHtml
+    })
+  );
+}
+
+/* --------------------------------------------------------------------------
    Run Build
    -------------------------------------------------------------------------- */
 function main() {
@@ -1980,10 +2220,12 @@ function main() {
   buildContactPage();
   buildPolicyPages(posts);
   buildBlogPages(posts);
+  buildPagesCmsTemplates(posts);
   const sitemapCount = buildTechnicalSeoFiles(posts);
 
   console.log(`Built MyPropFirmPassingService.com successfully:`);
   console.log(`  - Core pages: 8 (/, /about, /packages, /faq, /review, /contact, /policy, /blogs)`);
+  console.log(`  - Pages CMS dynamic templates: 2 (/blog -> blog.html, /post.html?slug=...)`);
   console.log(`  - Policy pillar guides: ${POLICY_GUIDES.length}`);
   console.log(`  - Blog articles pre-rendered: ${posts.length}`);
   console.log(`  - Sitemap URLs: ${sitemapCount}`);

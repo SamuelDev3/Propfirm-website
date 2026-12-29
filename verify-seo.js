@@ -63,6 +63,7 @@ function resolveInternalPath(href) {
   if (!clean || clean === '/') return fs.existsSync(path.join(ROOT, 'index.html'));
   const direct = path.join(ROOT, clean.replace(/^\//, ''));
   if (fs.existsSync(direct) && fs.statSync(direct).isFile()) return true;
+  if (fs.existsSync(direct + '.html') && fs.statSync(direct + '.html').isFile()) return true;
   if (fs.existsSync(path.join(direct, 'index.html'))) return true;
   return false;
 }

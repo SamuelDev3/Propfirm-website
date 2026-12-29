@@ -1,12 +1,13 @@
 media:
-  input: assets/images
-  output: /assets/images
+  input: assets/images/blog
+  output: /assets/images/blog
 
 content:
   - name: posts
     label: Blog Posts
     type: collection
     path: content/posts
+    filename: "{fields.slug}.md"
     view:
       fields: [title, date, category, slug]
     fields:
@@ -20,8 +21,11 @@ content:
         required: true
       - name: date
         label: Publish Date (YYYY-MM-DD)
-        type: string
+        type: date
         required: true
+      - name: updated
+        label: Last Updated (YYYY-MM-DD)
+        type: date
       - name: category
         label: Category
         type: select
@@ -35,20 +39,20 @@ content:
             - Trading Rules
             - Algorithmic & EA
       - name: description
-        label: SEO Meta Description (140-160 chars)
+        label: SEO Meta Description (150-160 chars)
         type: text
         required: true
       - name: keywords
         label: Target Keywords
         type: string
       - name: image
-        label: Cover Image Path
-        type: string
+        label: Featured Cover Image
+        type: image
       - name: imageAlt
         label: Cover Image Alt Text
         type: string
       - name: readTime
-        label: Reading Time
+        label: Reading Time (e.g. 8 min read)
         type: string
       - name: body
         label: Article Body (Markdown)
