@@ -259,4 +259,4 @@ The transition from December 2026 into January 2027 is an opportunity to build b
 
 A well-prepared trader understands that success is not simply about reaching a profit target. It is about respecting risk limits, following trading rules and maintaining discipline throughout the process.
 
-If you are exploring professional prop firm passing support, make informed decisions, ask the right questions and choose a service that values transparency and responsible trading.
+If you are exploring professional prop firm passing support, make informed decisions, ask the right questions and choose a service that values transparency and responsible trading
