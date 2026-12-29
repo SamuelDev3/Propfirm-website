@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
+const ORIGIN = 'https://mypropfirmpassingservice.com';
 
 const EXPECTED_BLOG_SLUGS = [
   'best-prop-firm-passing-service-in-2026-how-to-choose-the-right-trading-assistance-provider',
@@ -55,7 +56,16 @@ function walkHtml(dir, results = []) {
     if (entry.isDirectory()) walkHtml(full, results);
     else if (entry.name.endsWith('.html')) results.push(full);
   }
-  return results;
+  return results.sort();
+}
+
+function decodeEntities(str) {
+  return String(str || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
 }
 
 function resolveInternalPath(href) {
@@ -72,6 +82,7 @@ const errors = [];
 const htmlFiles = walkHtml(ROOT);
 const titles = new Map();
 const descriptions = new Map();
+const indexableCanonicals = new Set();
 
 // 1. Check all 34 blog pages exist
 for (const slug of EXPECTED_BLOG_SLUGS) {
@@ -85,7 +96,13 @@ for (const slug of EXPECTED_POLICY_SLUGS) {
   if (!fs.existsSync(p)) errors.push(`Missing policy HTML: /policy/${slug}/index.html`);
 }
 
-// 3. Audit every HTML file
+// 3. Load sitemap.xml URLs for parity verification
+const sitemap = fs.existsSync(path.join(ROOT, 'sitemap.xml'))
+  ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
+  : '';
+const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()));
+
+// 4. Audit every HTML file
 for (const file of htmlFiles) {
   const rel = path.relative(ROOT, file);
   const html = fs.readFileSync(file, 'utf8');
@@ -94,40 +111,124 @@ for (const file of htmlFiles) {
   const h1Matches = html.match(/<h1[\s>]/gi) || [];
   if (h1Matches.length !== 1) errors.push(`${rel}: expected 1 <h1>, found ${h1Matches.length}`);
 
+  // Semantic heading hierarchy (no skipped levels like H1 -> H3 inside <main>)
+  const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+  const mainHtml = mainMatch ? mainMatch[1] : html;
+  const headingLevels = [...mainHtml.matchAll(/<h([1-6])\b[^>]*>/gi)].map((m) => Number(m[1]));
+  for (let i = 1; i < headingLevels.length; i++) {
+    if (headingLevels[i] - headingLevels[i - 1] > 1) {
+      errors.push(`${rel}: heading level skip H${headingLevels[i - 1]} -> H${headingLevels[i]}`);
+      break;
+    }
+  }
+
   // Title uniqueness
   const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
   if (!titleMatch) {
     errors.push(`${rel}: missing <title>`);
   } else {
-    const t = titleMatch[1].trim();
+    const t = decodeEntities(titleMatch[1].trim());
     if (titles.has(t)) errors.push(`${rel}: duplicate <title> "${t}" (also in ${titles.get(t)})`);
     else titles.set(t, rel);
   }
 
-  // Meta description uniqueness
+  // Meta description uniqueness & optimal 130-160 char window
   const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
   if (!descMatch) {
     errors.push(`${rel}: missing meta description`);
   } else {
-    const d = descMatch[1].trim();
-    if (d.length < 70 || d.length > 190) errors.push(`${rel}: meta description length ${d.length} outside 70-190`);
+    const d = decodeEntities(descMatch[1].trim());
+    if (d.length < 130 || d.length > 160) {
+      errors.push(`${rel}: meta description length ${d.length} outside optimal 130-160 chars`);
+    }
     if (descriptions.has(d)) errors.push(`${rel}: duplicate meta description (also in ${descriptions.get(d)})`);
     else descriptions.set(d, rel);
   }
 
-  // Canonical
-  if (!/<link\s+rel="canonical"\s+href="https:\/\/mypropfirmpassingservice\.com/i.test(html)) {
-    errors.push(`${rel}: missing canonical URL`);
+  // Canonical + robots + og:url parity
+  const canonMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
+  const canon = canonMatch ? canonMatch[1].trim() : '';
+  if (!canon.startsWith(ORIGIN)) {
+    errors.push(`${rel}: missing or invalid canonical URL`);
+  }
+  const robotsMatch = html.match(/<meta\s+name="robots"\s+content="([^"]+)"/i);
+  const robots = robotsMatch ? robotsMatch[1] : '';
+  if (!robots.includes('noindex') && canon) {
+    indexableCanonicals.add(canon);
+    if (!sitemapUrls.has(canon)) {
+      errors.push(`${rel}: indexable canonical "${canon}" missing from sitemap.xml`);
+    }
   }
 
-  // JSON-LD validity
+  const ogUrlMatch = html.match(/<meta\s+property="og:url"\s+content="([^"]+)"/i);
+  if (!ogUrlMatch || ogUrlMatch[1].trim() !== canon) {
+    errors.push(`${rel}: og:url does not match canonical "${canon}"`);
+  }
+
+  // Open Graph & Twitter Card image integrity
+  const ogImgMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
+  if (!ogImgMatch) {
+    errors.push(`${rel}: missing og:image`);
+  } else if (ogImgMatch[1].startsWith(ORIGIN + '/')) {
+    const disk = path.join(ROOT, ogImgMatch[1].slice(ORIGIN.length + 1));
+    if (!fs.existsSync(disk)) errors.push(`${rel}: og:image file missing on disk (${ogImgMatch[1]})`);
+  }
+  if (!/<meta\s+name="twitter:image:alt"\s+content="[^"]+"/i.test(html)) {
+    errors.push(`${rel}: missing twitter:image:alt`);
+  }
+
+  // JSON-LD validity & required fields
   const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
   if (ldMatches.length === 0) errors.push(`${rel}: missing JSON-LD`);
   for (const m of ldMatches) {
     try {
-      JSON.parse(m[1]);
+      const parsed = JSON.parse(m[1]);
+      const nodes = parsed['@graph'] || [parsed];
+      for (const node of nodes) {
+        const imgList = node.image ? (Array.isArray(node.image) ? node.image : [node.image]) : [];
+        for (const imgObj of imgList) {
+          const url = typeof imgObj === 'string' ? imgObj : imgObj && imgObj.url;
+          if (typeof url === 'string' && url.startsWith(ORIGIN + '/')) {
+            const disk = path.join(ROOT, url.slice(ORIGIN.length + 1));
+            if (!fs.existsSync(disk)) errors.push(`${rel}: JSON-LD image missing on disk (${url})`);
+          }
+        }
+        if (node['@type'] === 'BlogPosting' || node['@type'] === 'Article') {
+          if (!node.headline || !node.datePublished || !node.dateModified || !node.author || !node.publisher) {
+            errors.push(`${rel}: incomplete ${node['@type']} JSON-LD schema`);
+          }
+          if (node.datePublished > node.dateModified) {
+            errors.push(`${rel}: JSON-LD datePublished (${node.datePublished}) > dateModified (${node.dateModified})`);
+          }
+        }
+      }
     } catch (e) {
       errors.push(`${rel}: invalid JSON-LD (${e.message})`);
+    }
+  }
+
+  // Image CLS & Accessibility checks
+  for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+    const tag = m[0];
+    if (!/\bwidth=/.test(tag) || !/\bheight=/.test(tag)) {
+      errors.push(`${rel}: <img> missing explicit width/height (${tag.slice(0, 90)})`);
+    }
+    if (!/\balt="/.test(tag)) {
+      errors.push(`${rel}: <img> missing alt attribute (${tag.slice(0, 90)})`);
+    }
+  }
+
+  // Security: target="_blank" must include rel="noopener"
+  for (const m of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)) {
+    if (!/rel="[^"]*noopener[^"]*"/i.test(m[0])) {
+      errors.push(`${rel}: target="_blank" missing rel="noopener" (${m[0].slice(0, 90)})`);
+    }
+  }
+
+  // Mixed content http:// check
+  for (const m of html.matchAll(/(?:src|href)="(http:\/\/[^"]+)"/gi)) {
+    if (!m[1].includes('schema.org') && !m[1].includes('w3.org')) {
+      errors.push(`${rel}: mixed-content HTTP link "${m[1]}"`);
     }
   }
 
@@ -145,27 +246,27 @@ for (const file of htmlFiles) {
   }
 }
 
-// 4. Verify sitemap.xml, robots.txt, rss.xml
-const sitemap = fs.existsSync(path.join(ROOT, 'sitemap.xml'))
-  ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
-  : '';
+// 5. Verify sitemap.xml 1:1 parity, robots.txt, rss.xml
 for (const slug of EXPECTED_BLOG_SLUGS) {
-  if (!sitemap.includes(`/blog/${slug}`)) errors.push(`sitemap.xml missing /blog/${slug}`);
+  if (!sitemapUrls.has(`${ORIGIN}/blog/${slug}`)) errors.push(`sitemap.xml missing /blog/${slug}`);
 }
 for (const slug of EXPECTED_POLICY_SLUGS) {
-  if (!sitemap.includes(`/policy/${slug}`)) errors.push(`sitemap.xml missing /policy/${slug}`);
+  if (!sitemapUrls.has(`${ORIGIN}/policy/${slug}`)) errors.push(`sitemap.xml missing /policy/${slug}`);
+}
+for (const u of sitemapUrls) {
+  if (!indexableCanonicals.has(u)) errors.push(`sitemap.xml URL "${u}" has no matching indexable canonical HTML page`);
 }
 if (!fs.existsSync(path.join(ROOT, 'robots.txt'))) errors.push('Missing robots.txt');
 if (!fs.existsSync(path.join(ROOT, 'rss.xml'))) errors.push('Missing rss.xml');
 
 if (errors.length > 0) {
-  console.error(`SEO Verification FAILED (${errors.length} issues):`);
+  console.error(`Technical SEO Verification FAILED (${errors.length} issues):`);
   for (const e of errors) console.error('  - ' + e);
   process.exit(1);
 }
 
-console.log(`SEO Verification PASSED across all ${htmlFiles.length} HTML pages!`);
-console.log(`  - Unique titles: ${titles.size}`);
-console.log(`  - Unique descriptions: ${descriptions.size}`);
-console.log(`  - All ${EXPECTED_BLOG_SLUGS.length} blog URLs + ${EXPECTED_POLICY_SLUGS.length} policy URLs verified`);
-console.log(`  - Zero broken internal links, zero login/signup links, valid JSON-LD everywhere`);
+console.log(`Technical SEO Verification PASSED 100% across all ${htmlFiles.length} HTML pages!`);
+console.log(`  - Unique titles: ${titles.size} | Unique meta descriptions (130-160 chars): ${descriptions.size}`);
+console.log(`  - Exact 1:1 Sitemap <-> Canonical parity: ${sitemapUrls.size} / ${indexableCanonicals.size} URLs`);
+console.log(`  - Zero heading-level skips, zero missing img dimensions/alt, twitter:image:alt & ImageObject JSON-LD verified`);
+console.log(`  - Zero broken internal links, zero mixed content, zero login/signup links`);

@@ -234,12 +234,14 @@
     return { html: html.join('\n'), toc };
   }
 
-  function renderCardHtml(post, linkToReader) {
+  function renderCardHtml(post, linkToReader, headingTag) {
+    const tag = headingTag || (linkToReader ? 'h3' : 'h2');
     const href = linkToReader ? `/post.html?slug=${encodeURIComponent(post.slug)}` : post.url || `/blog/${post.slug}`;
     const excerpt = post.excerpt || post.description || '';
+    const img = post.cover_image || post.image || '/assets/images/blog/blog-challenge-guide.jpg';
     return `<article class="blog-card" data-category="${escHtml((post.category || '').toLowerCase())}">
       <a class="blog-card-thumb" href="${escHtml(href)}">
-        <img src="${escHtml(post.image || '/assets/images/blog/blog-challenge-guide.jpg')}" alt="${escHtml(post.imageAlt || post.title)}" width="1344" height="756" loading="lazy" decoding="async">
+        <img src="${escHtml(img)}" alt="${escHtml(post.imageAlt || post.title)}" width="1344" height="756" loading="lazy" decoding="async">
       </a>
       <div class="blog-card-content">
         <div class="blog-meta">
@@ -249,7 +251,7 @@
           <span>&middot;</span>
           <span>${escHtml(post.readTime || '8 min read')}</span>
         </div>
-        <h3><a href="${escHtml(href)}">${escHtml(post.title)}</a></h3>
+        <${tag}><a href="${escHtml(href)}">${escHtml(post.title)}</a></${tag}>
         <p class="blog-excerpt">${escHtml(excerpt)}</p>
         <a class="text-link" href="${escHtml(href)}">Read More &rarr;</a>
       </div>

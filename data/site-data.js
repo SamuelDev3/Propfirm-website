@@ -227,7 +227,7 @@ const POLICY_GUIDES = [
     shortTitle: 'Your Guide to Funded Trading Challenges',
     metaTitle: 'Professional Prop Firm Passing Service: Your Guide to Funded Trading Challenges',
     description:
-      'Complete 2026 guide to professional prop firm passing services: how funded trading challenges work, daily drawdown rules, large account sizing, and how to evaluate a service safely.',
+      'Complete 2026 guide to professional prop firm passing services: evaluation mechanics, daily drawdown math, large account sizing, and safe provider vetting.',
     keywords:
       'professional prop firm passing service, funded trading challenges, pass prop firm account, prop firm drawdown rules, FTMO challenge guide',
     image: '/assets/images/policy-guide-cover.jpg',
@@ -348,7 +348,7 @@ Explore our [transparent package tiers](/packages), read our companion pillar gu
     shortTitle: 'A Smarter Approach to Funded Trading Challenges',
     metaTitle: 'Prop Firm Passing Service: A Smarter Approach to Funded Trading Challenges',
     description:
-      'Discover a smarter, risk-managed approach to funded trading challenges: our 5-step evaluation process, account size matrix ($5K–$1M), firm compliance checks, and disciplined execution.',
+      'Discover a smarter approach to funded trading challenges: our 5-step process, account sizing ($5K–$1M), prop firm compliance checks, and risk-first trading.',
     keywords:
       'prop firm passing service, smarter approach funded trading challenges, prop firm evaluation process, funded account sizing, prop firm compliance',
     image: '/assets/images/policy-smarter-cover.jpg',

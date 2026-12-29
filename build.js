@@ -361,6 +361,13 @@ const NAV_ITEMS = [
   { href: '/contact', label: 'Contact' }
 ];
 
+function formatSeoTitle(rawTitle) {
+  const clean = String(rawTitle || '').trim();
+  if (!clean) return 'PropFirmPass | Prop Firm Passing Service';
+  if (clean.includes('|')) return clean;
+  return clean.length <= 50 ? `${clean} | PropFirmPass` : clean;
+}
+
 function organizationSchema() {
   return {
     '@type': 'ProfessionalService',
@@ -369,8 +376,18 @@ function organizationSchema() {
     url: SITE.origin,
     email: SITE.email,
     telephone: '+447308310816',
-    image: `${SITE.origin}${SITE.defaultOgImage}`,
-    logo: `${SITE.origin}/assets/images/favicon.svg`,
+    image: {
+      '@type': 'ImageObject',
+      url: `${SITE.origin}${SITE.defaultOgImage}`,
+      width: 1200,
+      height: 630
+    },
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE.origin}/assets/images/favicon.svg`,
+      width: 64,
+      height: 64
+    },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'London',
@@ -399,7 +416,12 @@ function websiteSchema() {
     name: SITE.name,
     description:
       'Professional prop firm passing service for FTMO, FundedNext, The5ers, and FundingPips. Disciplined 1-phase and 2-phase challenge support with strict risk management.',
-    publisher: { '@id': `${SITE.origin}/#organization` }
+    publisher: { '@id': `${SITE.origin}/#organization` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE.origin}/blogs?q={search_term_string}`,
+      'query-input': 'required name=search_term_string'
+    }
   };
 }
 
@@ -460,6 +482,9 @@ function renderLayout({
 }) {
   const canonicalUrl = canonicalPath === '/' ? `${SITE.origin}/` : `${SITE.origin}${canonicalPath}`;
   const absOgImage = ogImage.startsWith('http') ? ogImage : `${SITE.origin}${ogImage}`;
+  const isOgCover = ogImage.includes('og-cover');
+  const ogW = isOgCover ? 1200 : 1344;
+  const ogH = isOgCover ? 630 : 756;
   const fullGraph = [organizationSchema(), websiteSchema(), ...schemaGraph];
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': fullGraph });
 
@@ -491,8 +516,8 @@ function renderLayout({
   <meta property="og:description" content="${escHtml(description)}">
   <meta property="og:url" content="${escHtml(canonicalUrl)}">
   <meta property="og:image" content="${escHtml(absOgImage)}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="${ogW}">
+  <meta property="og:image:height" content="${ogH}">
   <meta property="og:image:alt" content="${escHtml(ogImageAlt)}">
 
   <!-- Twitter Card -->
@@ -500,6 +525,7 @@ function renderLayout({
   <meta name="twitter:title" content="${escHtml(title)}">
   <meta name="twitter:description" content="${escHtml(description)}">
   <meta name="twitter:image" content="${escHtml(absOgImage)}">
+  <meta name="twitter:image:alt" content="${escHtml(ogImageAlt)}">
 
   <!-- Institutional Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1190,9 +1216,9 @@ ${renderCtaBand()}`;
   writePage(
     'about/index.html',
     renderLayout({
-      title: 'About Our Prop Firm Passing Service | London Risk Management Desk',
+      title: 'About Our Prop Firm Passing Service | London Risk Desk',
       description:
-        'Learn how MyPropFirmPassingService.com supports FTMO, FundedNext, The5ers, and FundingPips evaluations with disciplined risk management, 5+ years experience, and full transparency.',
+        'Learn how PropFirmPass supports FTMO, FundedNext, The5ers & FundingPips challenges with 5+ years institutional discipline, drawdown control & transparency.',
       canonicalPath: '/about',
       activeNav: '/about',
       schemaGraph: [
@@ -1235,6 +1261,7 @@ function buildPackagesPage() {
 
 <section class="section">
   <div class="container">
+    <h2 class="sr-only">All Six Challenge Packages and Evaluation Risk Planner</h2>
     ${renderPackageCards(PACKAGES)}
     ${renderEstimator()}
   </div>
@@ -1292,9 +1319,9 @@ function buildPackagesPage() {
   writePage(
     'packages/index.html',
     renderLayout({
-      title: 'Prop Firm Passing Packages ($50 – $3,000) | 2K to 1M Account Support',
+      title: 'Prop Firm Passing Packages ($50–$3,000) | 2K–1M Support',
       description:
-        'Explore transparent prop firm passing service packages from $50 (Starter 2K-10K) to $3,000 (Elite 1M) with 15% payout commission. Start directly on WhatsApp or Telegram with no login.',
+        'Transparent prop firm passing packages from $50 (Starter 2K–10K) to $3,000 (Elite 1M) plus 15% payout split. Start directly via WhatsApp—zero login needed.',
       canonicalPath: '/packages',
       activeNav: '/packages',
       schemaGraph: [offerSchema, breadcrumbSchema(crumbs)],
@@ -1338,9 +1365,9 @@ ${renderCtaBand()}`;
   writePage(
     'faq/index.html',
     renderLayout({
-      title: 'FAQ — Prop Firm Passing Service Questions & Risk Management Answers',
+      title: 'Prop Firm Passing Service FAQ & Risk Answers | PropFirmPass',
       description:
-        'Answers to the most common questions about prop firm passing services, FTMO & FundedNext support, challenge timelines, daily drawdown risk control, and transparent pricing.',
+        'Clear answers to common prop firm passing questions: FTMO & FundedNext rules, realistic timelines, daily drawdown risk limits, pricing, and zero-login setup.',
       canonicalPath: '/faq',
       activeNav: '/faq',
       schemaGraph: [faqSchema(FAQS), breadcrumbSchema(crumbs)],
@@ -1680,7 +1707,7 @@ ${renderCtaBand()}`;
     writePage(
       `policy/${guide.slug}/index.html`,
       renderLayout({
-        title: `${guide.metaTitle} | Prop Firm Passing Service`,
+        title: formatSeoTitle(guide.metaTitle),
         description: guide.description,
         keywords: guide.keywords,
         canonicalPath: guide.path,
@@ -1777,9 +1804,9 @@ ${renderCtaBand()}`;
   writePage(
     'blogs/index.html',
     renderLayout({
-      title: 'Prop Firm Trading Blogs & Funded Challenge Guides (2026) | Prop Firm Passing Service',
+      title: 'Prop Firm Trading Blogs & Challenge Guides (2026) | PropFirmPass',
       description:
-        'Read all 34 in-depth prop firm trading articles: FTMO & FundedNext guides, daily drawdown rules, Expert Advisors, risk management frameworks, and funded account strategies.',
+        'Read all 34 prop firm trading guides: FTMO & FundedNext comparisons, daily drawdown rules, Expert Advisors, risk frameworks, and funded account strategies.',
       keywords:
         'prop firm blogs, how to pass prop firm challenge, FTMO guide 2026, prop firm daily drawdown rules, prop firm EA, funded trading guides',
       canonicalPath: '/blogs',
@@ -1808,7 +1835,12 @@ ${renderCtaBand()}`;
       '@type': 'BlogPosting',
       headline: post.title,
       description: post.description,
-      image: `${SITE.origin}${post.image}`,
+      image: {
+        '@type': 'ImageObject',
+        url: `${SITE.origin}${post.image}`,
+        width: 1344,
+        height: 756
+      },
       datePublished: post.date,
       dateModified: post.updated,
       wordCount: post.wordCount,
@@ -1904,7 +1936,7 @@ ${renderCtaBand()}`;
     writePage(
       `blog/${post.slug}/index.html`,
       renderLayout({
-        title: `${post.title} | Prop Firm Passing Service`,
+        title: formatSeoTitle(post.title),
         description: post.description,
         keywords: post.keywords,
         canonicalPath: post.url,
@@ -1934,7 +1966,7 @@ Sitemap: ${SITE.origin}/sitemap.xml
   writePage('robots.txt', robotsTxt);
 
   // 2. sitemap.xml (All core pages + both policy guides + all 34 blog posts)
-  const today = '2026-12-28';
+  const today = '2026-12-29';
   const staticUrls = [
     { loc: `${SITE.origin}/`, lastmod: today, changefreq: 'weekly', priority: '1.0' },
     { loc: `${SITE.origin}/packages`, lastmod: today, changefreq: 'weekly', priority: '0.95' },
@@ -2061,7 +2093,7 @@ function buildPagesCmsTemplates(posts) {
             <span>&middot;</span>
             <span>${escHtml(p.readTime)}</span>
           </div>
-          <h3><a href="${p.url}">${escHtml(p.title)}</a></h3>
+          <h2><a href="${p.url}">${escHtml(p.title)}</a></h2>
           <p class="blog-excerpt">${escHtml(p.description)}</p>
           <a class="text-link" href="${p.url}">Read More &rarr;</a>
         </div>
@@ -2099,7 +2131,7 @@ ${renderCtaBand()}`;
         'Browse all prop firm passing guides, daily drawdown breakdowns, and 2026 firm comparisons dynamically powered by Markdown & Pages CMS on PropFirmPass.',
       keywords:
         'prop firm passing blog, FTMO challenge guides, FundedNext tips, The5ers evaluation, prop firm risk management articles',
-      canonicalPath: '/blog',
+      canonicalPath: '/blogs',
       activeNav: '/blog.html',
       schemaGraph: [blogCollectionSchema, breadcrumbSchema(blogCrumbs)],
       extraScripts: '<script src="/assets/js/blog-reader.js" defer></script>',
@@ -2110,7 +2142,7 @@ ${renderCtaBand()}`;
   // 2. /post.html — Dynamic Markdown Article Reader Template
   const postCrumbs = [
     { name: 'Home', href: '/' },
-    { name: 'Blog', href: '/blog' },
+    { name: 'Blog', href: '/blog.html' },
     { name: latest ? latest.title.slice(0, 48) + (latest.title.length > 48 ? '…' : '') : 'Article', href: '/post.html' }
   ];
   const postReaderHtml = `
@@ -2119,7 +2151,7 @@ ${renderCtaBand()}`;
     <nav aria-label="Breadcrumb">
       <ol class="breadcrumbs">
         <li><a href="/">Home</a></li>
-        <li><a href="/blog">Blog</a></li>
+        <li><a href="/blog.html">Blog</a></li>
         <li aria-current="page" id="md-post-crumb">${escHtml(postCrumbs[2].name)}</li>
       </ol>
     </nav>
@@ -2143,6 +2175,7 @@ ${renderCtaBand()}`;
         <span><strong>Read Time:</strong> <span id="md-post-readtime">${escHtml(latest ? latest.readTime : '')}</span></span>
       </div>
 
+      <h2 class="sr-only">Article Overview</h2>
       <div class="prose" id="md-post-body">
         <p>Loading Markdown article&hellip;</p>
       </div>
@@ -2184,7 +2217,7 @@ ${renderCtaBand()}`;
         <span class="eyebrow">Related Guides</span>
         <h2 class="section-title">Keep Reading</h2>
       </div>
-      <a class="btn btn--outline" href="/blog">Browse All ${posts.length} Articles &rarr;</a>
+      <a class="btn btn--outline" href="/blog.html">Browse All ${posts.length} Articles &rarr;</a>
     </div>
     <div class="blog-grid" id="md-related-grid"></div>
   </div>
