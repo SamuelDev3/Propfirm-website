@@ -396,17 +396,37 @@
       const rawMd = await mdRes.text();
 
       const { meta, body } = parseFrontmatter(rawMd);
-      const { html, toc } = parseMarkdown(body);
       const words = body.split(/\s+/).filter(Boolean).length;
 
       const title = meta.title || (manifestEntry && manifestEntry.title) || slug;
-      const description = meta.description || (manifestEntry && manifestEntry.description) || '';
+      const description =
+        meta.excerpt || meta.description || (manifestEntry && (manifestEntry.excerpt || manifestEntry.description)) || '';
       const category = meta.category || (manifestEntry && manifestEntry.category) || 'Prop Firm Passing';
       const date = meta.date || (manifestEntry && manifestEntry.date) || '2026-12-28';
       const updated = meta.updated || (manifestEntry && manifestEntry.updated) || date;
-      const image = meta.image || (manifestEntry && manifestEntry.image) || '/assets/images/blog/blog-challenge-guide.jpg';
+      const image =
+        meta.cover_image ||
+        meta.image ||
+        (manifestEntry && (manifestEntry.cover_image || manifestEntry.image)) ||
+        '/assets/images/blog/blog-challenge-guide.jpg';
       const imageAlt = meta.imageAlt || (manifestEntry && manifestEntry.imageAlt) || title;
-      const readTime = meta.readTime || (manifestEntry && manifestEntry.readTime) || `${Math.max(4, Math.round(words / 215))} min read`;
+      const readTime =
+        meta.readTime || (manifestEntry && manifestEntry.readTime) || `${Math.max(4, Math.round(words / 215))} min read`;
+
+      let renderedHtml = '';
+      let toc = [];
+
+      if (window.marked && typeof window.marked.parse === 'function') {
+        const rawHtml = window.marked.parse(body, { gfm: true, breaks: false });
+        renderedHtml =
+          window.DOMPurify && typeof window.DOMPurify.sanitize === 'function'
+            ? window.DOMPurify.sanitize(rawHtml, { USE_PROFILES: { html: true } })
+            : rawHtml;
+      } else {
+        const fallback = parseMarkdown(body);
+        renderedHtml = fallback.html;
+        toc = fallback.toc;
+      }
 
       // Update SEO metadata dynamically
       document.title = `${title} | Prop Firm Passing Service`;
@@ -459,7 +479,50 @@
         coverImg.alt = imageAlt;
       }
 
-      bodyEl.innerHTML = html;
+      bodyEl.innerHTML = renderedHtml;
+
+      // Post-process rendered Markdown DOM for TOC anchors, responsive tables, images & disclaimers
+      if (window.marked) {
+        const usedIds = new Set();
+        toc = [];
+        bodyEl.querySelectorAll('h2, h3, h4').forEach((heading) => {
+          const text = heading.textContent.trim();
+          const base = slugifyHeading(text);
+          let id = base;
+          let n = 2;
+          while (usedIds.has(id)) id = `${base}-${n++}`;
+          usedIds.add(id);
+          heading.id = id;
+          if (heading.tagName === 'H2') toc.push({ id, title: text });
+        });
+        bodyEl.querySelectorAll('table').forEach((table) => {
+          if (!table.parentElement || !table.parentElement.classList.contains('table-scroll')) {
+            const wrap = document.createElement('div');
+            wrap.className = 'table-scroll';
+            table.parentNode.insertBefore(wrap, table);
+            wrap.appendChild(table);
+          }
+        });
+        bodyEl.querySelectorAll('img').forEach((img) => {
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.classList.add('prose-inline-img');
+        });
+        bodyEl.querySelectorAll('a[href^="http"]').forEach((a) => {
+          if (!a.href.startsWith(SITE_ORIGIN)) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
+        });
+        bodyEl.querySelectorAll('p').forEach((p) => {
+          if (/^(Risk Disclaimer|Disclaimer):/i.test(p.textContent.trim())) {
+            const box = document.createElement('div');
+            box.className = 'callout-box callout-box--disclaimer';
+            p.parentNode.insertBefore(box, p);
+            box.appendChild(p);
+          }
+        });
+      }
 
       // Populate Sticky Table of Contents
       const tocBox = document.getElementById('md-toc-box');

@@ -7,53 +7,27 @@ content:
     label: Blog Posts
     type: collection
     path: content/posts
-    filename: "{fields.slug}.md"
     view:
-      fields: [title, date, category, slug]
+      fields: [title, date, category]
     fields:
       - name: title
         label: Title
         type: string
         required: true
-      - name: slug
-        label: URL Slug
-        type: string
-        required: true
       - name: date
-        label: Publish Date (YYYY-MM-DD)
+        label: Publish Date
         type: date
         required: true
-      - name: updated
-        label: Last Updated (YYYY-MM-DD)
-        type: date
       - name: category
         label: Category
-        type: select
-        options:
-          values:
-            - Prop Firm Passing
-            - Risk Management
-            - Challenge Strategy
-            - Firm Comparisons
-            - Funded Accounts
-            - Trading Rules
-            - Algorithmic & EA
-      - name: description
-        label: SEO Meta Description (150-160 chars)
-        type: text
+        type: string
         required: true
-      - name: keywords
-        label: Target Keywords
-        type: string
-      - name: image
-        label: Featured Cover Image
+      - name: cover_image
+        label: Cover Image
         type: image
-      - name: imageAlt
-        label: Cover Image Alt Text
-        type: string
-      - name: readTime
-        label: Reading Time (e.g. 8 min read)
-        type: string
+      - name: excerpt
+        label: Excerpt (SEO Description)
+        type: text
       - name: body
-        label: Article Body (Markdown)
+        label: Body
         type: rich-text

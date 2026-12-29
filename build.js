@@ -313,7 +313,8 @@ function loadPosts() {
     const { html, toc } = parseMarkdown(body);
     const words = body.split(/\s+/).filter(Boolean).length;
     const readMinutes = Math.max(4, Math.round(words / 215));
-    const description = meta.description || '';
+    const description = meta.excerpt || meta.description || '';
+    const coverImage = meta.cover_image || meta.image || '/assets/images/blog/blog-challenge-guide.jpg';
     return {
       title: meta.title || slug,
       slug,
@@ -327,7 +328,8 @@ function loadPosts() {
       description,
       excerpt: description,
       keywords: meta.keywords || 'prop firm passing service, funded trading challenge',
-      image: meta.image || '/assets/images/blog/blog-challenge-guide.jpg',
+      cover_image: coverImage,
+      image: coverImage,
       imageAlt: meta.imageAlt || meta.title || 'Prop firm trading analysis',
       readTime: meta.readTime || `${readMinutes} min read`,
       wordCount: words,
@@ -355,7 +357,7 @@ const NAV_ITEMS = [
   { href: '/policy', label: 'Policy Guides' },
   { href: '/review', label: 'Reviews' },
   { href: '/faq', label: 'FAQ' },
-  { href: '/blogs', label: 'Blogs' },
+  { href: '/blog.html', label: 'Blog' },
   { href: '/contact', label: 'Contact' }
 ];
 
@@ -1781,7 +1783,7 @@ ${renderCtaBand()}`;
       keywords:
         'prop firm blogs, how to pass prop firm challenge, FTMO guide 2026, prop firm daily drawdown rules, prop firm EA, funded trading guides',
       canonicalPath: '/blogs',
-      activeNav: '/blogs',
+      activeNav: '/blog.html',
       schemaGraph: [blogListSchema, breadcrumbSchema(crumbs)],
       bodyHtml: indexBody
     })
@@ -1906,7 +1908,7 @@ ${renderCtaBand()}`;
         description: post.description,
         keywords: post.keywords,
         canonicalPath: post.url,
-        activeNav: '/blogs',
+        activeNav: '/blog.html',
         ogType: 'article',
         ogImage: post.image,
         ogImageAlt: post.imageAlt,
@@ -2098,7 +2100,7 @@ ${renderCtaBand()}`;
       keywords:
         'prop firm passing blog, FTMO challenge guides, FundedNext tips, The5ers evaluation, prop firm risk management articles',
       canonicalPath: '/blog',
-      activeNav: '/blogs',
+      activeNav: '/blog.html',
       schemaGraph: [blogCollectionSchema, breadcrumbSchema(blogCrumbs)],
       extraScripts: '<script src="/assets/js/blog-reader.js" defer></script>',
       bodyHtml: blogHtmlBody
@@ -2196,12 +2198,13 @@ ${renderCtaBand()}`;
         'Read full-length Markdown prop firm challenge guides, drawdown playbooks, and funded trading strategies cleanly formatted with TOC and dynamic SEO metadata.',
       keywords: 'prop firm passing guide, funded trading article, Markdown blog reader, FTMO strategy',
       canonicalPath: '/post.html',
-      activeNav: '/blogs',
+      activeNav: '/blog.html',
       ogType: 'article',
       showProgressBar: true,
       robotsMeta: 'noindex, follow',
       schemaGraph: [breadcrumbSchema(postCrumbs)],
-      extraScripts: '<script src="/assets/js/blog-reader.js" defer></script>',
+      extraScripts:
+        '<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>\n  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js" defer></script>\n  <script src="/assets/js/blog-reader.js" defer></script>',
       bodyHtml: postReaderHtml
     })
   );
