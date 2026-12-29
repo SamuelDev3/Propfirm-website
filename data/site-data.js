@@ -351,7 +351,7 @@ Explore our [transparent package tiers](/packages), read our companion pillar gu
       'Discover a smarter, risk-managed approach to funded trading challenges: our 5-step evaluation process, account size matrix ($5K–$1M), firm compliance checks, and disciplined execution.',
     keywords:
       'prop firm passing service, smarter approach funded trading challenges, prop firm evaluation process, funded account sizing, prop firm compliance',
-    image: '/assets/images/blog-prop-firms.jpg',
+    image: '/assets/images/policy-smarter-cover.jpg',
     imageAlt: 'City of London financial district skyline at sunrise representing institutional proprietary trading standards',
     datePublished: '2026-11-14',
     dateModified: '2026-12-28',

@@ -54,24 +54,26 @@ function extractProseAndToc(htmlPath) {
   return { proseHtml, toc };
 }
 
-/* 2. Encode all 6 HD Black & Gold images at 960px WebP (crisp HD, fast single-file load) */
+/* 2. Encode all HD Black & Gold core & blog images at 960px WebP */
 function encodePreviewImages() {
   const py = `
 import base64, io, json, os
 from PIL import Image
 
 img_dir = ${JSON.stringify(path.join(ROOT, 'assets', 'images'))}
-names = [
+rel_paths = [
   'hero-trading-desk.jpg',
   'about-risk-strategy.jpg',
-  'blog-challenge-guide.jpg',
-  'blog-prop-firms.jpg',
-  'blog-risk-management.jpg',
-  'blog-ea-execution.jpg',
   'policy-guide-cover.jpg',
+  'policy-smarter-cover.jpg',
+  'blog/blog-challenge-guide.jpg',
+  'blog/blog-prop-firms.jpg',
+  'blog/blog-risk-management.jpg',
+  'blog/blog-ea-execution.jpg',
+  'blog/policy-guide-cover.jpg',
 ]
 out = {}
-for n in names:
+for n in rel_paths:
     p = os.path.join(img_dir, n)
     im = Image.open(p)
     w, h = im.size
